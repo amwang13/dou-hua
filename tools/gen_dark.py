@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Generate static/czd.css: dark-mode counterparts for every light rule that
+hard-codes one of Claude Science's light colour tokens.
+
+Claude Science's tokens (light -> dark, read from its own CSS variables):
+  bg-000   #fff            -> hsl(60 2% 17%)
+  bg-100   hsl(60 14% 99%) -> hsl(60 2% 12%)
+  bg-200   hsl(60 11% 95%) -> hsl(60 2% 9%)
+  text-000 hsl(0 0% 7%)    -> hsl(60 14% 97%)
+  text-200 hsl(60 3% 21%)  -> hsl(55 9% 74%)
+  text-400 hsl(43 3% 47%)  -> hsl(48 5% 57%)
+  border   hsl(60 2% 12% / a) -> hsl(53 12% 87% / a)
+
+The file is linked before the other sheets, so a hand-written
+[data-mode=dark] rule (same specificity, later) still wins.
+Run: python3 tools/gen_dark.py   (build.sh runs it too)
+"""
+import re, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "static"
+SRC = ["cs9.css", "cs10.css", "cz11.css", "cz12.css", "cz13.css", "index.html"]
+
+N = r"\s*"
+def rx(*parts):
+    return re.compile(N.join(parts), re.I)
+
+INK_A = rx(r"rgba\(", "31", ",", "31", ",", "30", ",", r"([0-9.]+)", r"\)")
+INK = rx(r"rgb\(", "31", ",", "31", ",", "30", r"\)")
+WHITE = re.compile(r"(#fff\b|#ffffff\b|\bwhite\b|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\))", re.I)
+BG100 = rx(r"rgb\(", "253", ",", "253", ",", "252", r"\)")
+BG200 = re.compile(r"rgb\(\s*(244\s*,\s*244\s*,\s*241|248\s*,\s*248\s*,\s*246|250\s*,\s*249\s*,\s*245)\s*\)", re.I)
+T000 = re.compile(r"rgb\(\s*(10\s*,\s*10\s*,\s*10|11\s*,\s*11\s*,\s*11|18\s*,\s*18\s*,\s*18|20\s*,\s*20\s*,\s*19)\s*\)", re.I)
+T200 = re.compile(r"rgb\(\s*(55\s*,\s*55\s*,\s*52|61\s*,\s*61\s*,\s*58|82\s*,\s*81\s*,\s*78)\s*\)", re.I)
+T400 = re.compile(r"rgb\(\s*(109\s*,\s*107\s*,\s*103|115\s*,\s*114\s*,\s*108|123\s*,\s*121\s*,\s*116|137\s*,\s*135\s*,\s*129)\s*\)", re.I)
+
+DANGER = re.compile(r"rgb\(\s*(141\s*,\s*37\s*,\s*37|142\s*,\s*38\s*,\s*38)\s*\)|hsl\(\s*0\s+58%\s+35%\s*\)", re.I)
+D_BG0, D_BG1, D_BG2 = "hsl(60 2% 17%)", "hsl(60 2% 12%)", "hsl(60 2% 9%)"
+D_T0, D_T2, D_T4 = "hsl(60 14% 97%)", "hsl(55 9% 74%)", "hsl(48 5% 57%)"
+
+GHOST = re.compile(r"rgba\(\s*1[01]\s*,\s*1[01]\s*,\s*1[01]\s*,\s*([0-9.]+)\s*\)|hsl\(\s*0\s+0%\s+4\.3%\s*/\s*([0-9.]+)\s*\)", re.I)
+
+BUTTONISH = re.compile(r"btn|button|\.b12\b|ap12b", re.I)
+
+def map_value(prop, val, inverted, sel=""):
+    v = val
+    v = GHOST.sub(lambda m: f"hsl(0 0% 100% / {m.group(1) or m.group(2)})", v)   # ghost fills/lines
+    v = INK_A.sub(lambda m: f"hsl(53 12% 87% / {m.group(1)})", v)
+    if prop.startswith("background"):
+        if INK.search(v):
+            v = INK.sub("hsl(60 14% 97%)", v)        # inverted (primary) surface
+        v = WHITE.sub(D_BG0, v)
+        v = BG100.sub(D_BG1, v)
+        v = BG200.sub(D_BG2, v)
+    elif prop == "color" or prop.startswith("--") or prop in ("fill", "stroke", "caret-color", "outline-color", "text-decoration-color"):
+        if inverted and (WHITE.search(v)):
+            v = WHITE.sub("hsl(60 2% 12%)", v)
+        v = INK.sub(D_T0, v)
+        v = T000.sub(D_T0, v)
+        v = T200.sub(D_T2, v)
+        v = T400.sub(D_T4, v)
+        v = DANGER.sub("rgb(244,169,169)", v)   # danger text (Claude Science's dark value)
+        if prop.startswith("--"):
+            v = BG200.sub(D_BG2, v); v = BG100.sub(D_BG1, v)
+    elif prop == "box-shadow" and "inset" in val and BUTTONISH.search(sel):
+        # Claude Science drops the hairline ring of secondary controls in dark mode
+        v = GHOST.sub("rgba(0,0,0,0)", val)
+        v = INK_A.sub("rgba(0,0,0,0)", v)
+    elif prop.startswith("border") or prop.startswith("outline") or prop == "box-shadow":
+        v = INK.sub("hsl(53 12% 87%)", v)
+        v = WHITE.sub(D_BG0, v) if prop.startswith("border") else v
+    return v
+
+def css_blocks(text, name):
+    if name.endswith(".html"):
+        return re.findall(r"<style[^>]*>(.*?)</style>", text, re.S)
+    return [text]
+
+def strip_comments(t):
+    return re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+
+def rules(css):
+    """Yield (selector, body) for flat rules; recurse one level into @media."""
+    i = 0
+    css = strip_comments(css)
+    while i < len(css):
+        j = css.find("{", i)
+        if j < 0:
+            return
+        sel = css[i:j].strip()
+        depth, k = 1, j + 1
+        while k < len(css) and depth:
+            if css[k] == "{": depth += 1
+            elif css[k] == "}": depth -= 1
+            k += 1
+        body = css[j + 1:k - 1]
+        if sel.startswith("@media") or sel.startswith("@supports"):
+            for s, b, _m in rules(body):
+                yield s, b, sel
+        elif not sel.startswith("@"):
+            yield sel, body, None
+        i = k
+
+KEEP_LIGHT = re.compile(r"img\b|pframe|\.pv\b|cs-lb", re.I)  # figures keep a white backing
+
+def split_sel(sel):
+    parts, depth, cur = [], 0, ""
+    for ch in sel:
+        if ch in "([": depth += 1
+        elif ch in ")]": depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur); cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    return parts
+
+def main():
+    out = ["/* generated by tools/gen_dark.py: do not edit */"]
+    n = 0
+    for name in SRC:
+        text = (ROOT / name).read_text()
+        for block in css_blocks(text, name):
+            for sel, body, media in rules(block):
+                if "data-mode" in sel or "prefers-color-scheme" in (media or ""):
+                    continue
+                decls = [d.strip() for d in body.split(";") if ":" in d]
+                inverted = any(re.match(r"background(-color)?\s*:", d) and INK.search(d) for d in decls)
+                new = []
+                for d in decls:
+                    p, v = d.split(":", 1)
+                    p = p.strip().lower()
+                    nv = map_value(p, v.strip(), inverted, sel)
+                    if nv != v.strip():
+                        new.append(f"{p}:{nv}")
+                if not new:
+                    continue
+                sels = []
+                if KEEP_LIGHT.search(sel):
+                    continue
+                for s in split_sel(sel):
+                    s = s.strip()
+                    if not s:
+                        continue
+                    if s in (":root", "html", "*") or s.startswith(":root") or s.startswith("html"):
+                        continue   # variable sheets have hand-written dark twins
+                    elif s.startswith("body"):
+                        sels.append("[data-mode=dark] " + s)
+                    else:
+                        sels.append("[data-mode=dark] " + s)
+                rule = ",".join(sels) + "{" + ";".join(new) + "}"
+                out.append(f"{media}{{{rule}}}" if media else rule)
+                n += 1
+    (ROOT / "czd.css").write_text("\n".join(out) + "\n")
+    print(f"czd.css: {n} rules")
+
+if __name__ == "__main__":
+    main()

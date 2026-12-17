@@ -1,0 +1,109 @@
+/* Dou Hua — v11: Customize page kit (Claude Science: text-heading 15px/580 · text-footnote 13px/17px muted ·
+   py-1.5 rows · 36×20 switch · h-8 controls rounded-lg · chips 12px/500 · bg-warning rounded-card px-lg py-md) */
+:root,[data-mode=light]{--k11-t:rgb(11,11,11);--k11-m:rgb(137,135,129);--k11-c:rgb(82,81,78);--k11-chip:rgba(18,18,18,.05);--k11-bd:rgba(31,31,30,.15);--k11-sep:rgba(31,31,30,.1);
+  --k11-ctl:rgba(255,255,255,.5);--k11-warnbg:rgb(249,220,164);--k11-warnfg:rgb(115,69,0);--k11-okbg:rgb(220,240,222);--k11-okfg:rgb(38,110,52);--k11-track:rgba(18,18,18,.06);--k11-on:rgb(42,120,214);--k11-off:rgba(18,18,18,.18)}
+[data-mode=dark]{--k11-t:hsl(60 14% 97%);--k11-m:hsl(48 5% 57%);--k11-c:hsl(55 9% 74%);--k11-chip:rgba(250,250,247,.07);--k11-bd:rgba(222,220,209,.15);--k11-sep:rgba(222,220,209,.1);
+  --k11-ctl:rgba(255,255,255,.04);--k11-warnbg:#311a00;--k11-warnfg:#db9300;--k11-okbg:#11260f;--k11-okfg:#0ca30c;--k11-track:rgba(250,250,247,.08);--k11-on:rgb(70,140,230);--k11-off:rgba(250,250,247,.2)}
+.k11{font-size:14px;line-height:20px;color:var(--k11-t)}
+.k11sec{padding:12px 0 16px;border-bottom:.5px solid var(--k11-sep)}
+.k11sec:first-child{padding-top:0}.k11sec:last-child{border-bottom:0}
+.k11 .h{display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:580;color:var(--k11-t)}
+.k11 .t{font-size:14px;line-height:20px;color:var(--k11-t)}
+.k11 .d{font-size:13px;line-height:17px;color:var(--k11-m);max-width:640px;text-wrap:pretty}
+.k11 .mono{font-family:var(--font-mono);font-size:12.5px}
+.k11 .num{font-variant-numeric:tabular-nums}
+.k11 .sp{flex:1}
+.k11row{display:flex;align-items:flex-start;gap:12px;padding:6px 0}
+.k11row.c{align-items:center}
+.k11row .tx,.k11li .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.k11row>.k11sw,.k11row>.k11btn,.k11row>.k11chip,.k11row>.k11sel,.k11row>.k11seg,.k11row>.k11id{margin-top:2px;flex:none}
+.k11warn{display:flex;align-items:flex-start;gap:8px;margin:6px 0 8px;padding:12px 16px;border-radius:12px;background:var(--k11-warnbg);color:var(--k11-warnfg);font-size:14px;line-height:20px}
+.k11warn svg{flex:none;margin-top:0}
+.k11sw{all:unset;position:relative;flex:none;width:36px;height:20px;box-sizing:border-box;padding:2px;border-radius:9999px;background:var(--k11-off);cursor:pointer;transition:background .15s}
+.k11sw i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.k11sw.on{background:var(--k11-on)}.k11sw.on i{transform:translateX(16px)}
+.k11sw[disabled]{opacity:.5;cursor:default}
+.k11btn{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 12px;box-sizing:border-box;border:.5px solid var(--k11-bd);border-radius:8px;background:var(--k11-ctl);font:inherit;font-size:14px;line-height:20px;color:var(--k11-t);cursor:pointer;text-decoration:none;white-space:nowrap}
+.k11btn:hover{background:var(--k11-chip)}
+.k11btn.ghost{border-color:transparent;background:none;color:var(--k11-m)}
+.k11btn .icon{width:16px;height:16px}
+.k11sel{position:relative;display:inline-flex;align-items:center;gap:6px;flex:none;min-width:200px;height:32px;padding:0 8px;box-sizing:border-box;border:.5px solid var(--k11-bd);border-radius:8px;background:var(--k11-ctl);font:inherit;font-size:14px;color:var(--k11-t);text-align:left;cursor:pointer}
+.k11sel>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k11sel svg{flex:none;color:var(--k11-m)}
+.k11sel[disabled]{cursor:default}
+.k11sel select{position:absolute;inset:0;opacity:0;cursor:pointer;font:inherit}
+.k11chip{display:inline-flex;align-items:center;flex:none;padding:1px 6px 1.6px;border-radius:4px;background:var(--k11-chip);font-size:12px;line-height:15px;font-weight:500;color:var(--k11-c);white-space:nowrap}
+.k11chip.ok{background:var(--k11-okbg);color:var(--k11-okfg)}
+.k11 .h .k11chip{font-weight:500}
+.k11id{display:inline-block;padding:2px 6px;border-radius:4px;background:var(--k11-chip);color:var(--k11-c);font-size:12px}
+.k11li{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 0}
+.k11li .p{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k11li[hidden]{display:none}
+.k11ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:4px;border:.5px solid var(--k11-bd);color:var(--k11-c)}
+.k11ico .icon{width:13px;height:13px}
+.k11bar{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.k11search{display:inline-flex;align-items:center;gap:6px;height:32px;width:200px;padding:0 10px;box-sizing:border-box;border:.5px solid var(--k11-bd);border-radius:8px;background:var(--k11-ctl);color:var(--k11-m)}
+.k11search input{all:unset;flex:1;min-width:0;font-size:14px;color:var(--k11-t)}
+.k11search .icon{width:15px;height:15px}
+.k11inrow{display:flex;align-items:center;gap:8px}
+.k11in{flex:1;min-width:0;height:32px;padding:0 10px;box-sizing:border-box;border:.5px solid var(--k11-bd);border-radius:8px;background:var(--k11-ctl);font:inherit;font-size:14px;color:var(--k11-t);outline:none}
+.k11in:focus{border-color:var(--k11-on)}
+.k11path{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--k11-chip)}
+.k11path .d{margin-left:auto}
+.k11meter{height:6px;margin:12px 0 6px;border-radius:3px;background:var(--k11-track);overflow:hidden}
+.k11meter div{height:100%;background:var(--k11-on)}
+.k11seg{display:inline-flex;flex:none;padding:2px;border-radius:8px;background:var(--k11-chip)}
+.k11seg button{all:unset;padding:3px 10px;border-radius:6px;font-size:13px;line-height:20px;color:var(--k11-m);cursor:pointer}
+.k11seg button.on{background:var(--k11-ctl);color:var(--k11-t);box-shadow:0 0 0 .5px var(--k11-bd),0 1px 2px rgba(0,0,0,.06)}
+[data-mode=light] .k11seg button.on{background:#fff}
+.k11donut{display:flex;align-items:center;gap:28px;margin-top:12px}
+.k11donut svg{flex:none}
+.k11donut .c{position:absolute;display:flex;flex-direction:column;align-items:center;width:140px;margin-top:0;pointer-events:none}
+.k11donut .c b{font-size:15px;font-weight:500}.k11donut .c span{font-size:12px;color:var(--k11-m)}
+.k11donut .lg{flex:1;min-width:0}
+.k11lg{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px}
+.k11lg i{width:12px;height:8px;border-radius:2px;flex:none}
+.k11lnk{font-size:13px;color:rgb(24,79,149);text-decoration:none}.k11lnk.u{color:var(--k11-c);text-decoration:underline;text-underline-offset:2px}
+.k11 code{font-family:var(--font-mono);font-size:12px;padding:1px 4px;border-radius:4px;background:var(--k11-chip)}
+html.k11sysfont{--font-sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif}
+html.k11sysfont body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif}
+
+/* Customize dialog in dark mode (its base styles are light-only) */
+[data-mode=dark] .czov{background:rgba(0,0,0,.5)}
+[data-mode=dark] .czbox{background:var(--v-bg0);color:var(--v-t0);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.5)}
+[data-mode=dark] .cznav{border-right-color:rgba(255,255,255,.08)}
+[data-mode=dark] .cznav .czl,[data-mode=dark] .czt a,[data-mode=dark] .czt .icon{color:var(--v-t4)}
+[data-mode=dark] .cznav a,[data-mode=dark] .cznav a .icon{color:var(--v-t2)}
+[data-mode=dark] .cznav a:hover{background:rgba(255,255,255,.05)}
+[data-mode=dark] .cznav a.on{background:rgba(255,255,255,.08);color:var(--v-t0)}
+[data-mode=dark] .czh{border-bottom-color:rgba(255,255,255,.08)}
+[data-mode=dark] .czsep{background:rgba(255,255,255,.12)}
+[data-mode=dark] .czsel,[data-mode=dark] .czsearch,[data-mode=dark] .czbtn,[data-mode=dark] .cznotes{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:var(--v-t0)}
+[data-mode=dark] .czbtn:hover{background:rgba(255,255,255,.07)}
+[data-mode=dark] .czbtn[disabled]{background:rgba(255,255,255,.02);color:var(--v-t4)}
+[data-mode=dark] .czbtn.pri{background:var(--v-t0);color:var(--v-bg1);border-color:var(--v-t0)}
+[data-mode=dark] .czsearch .icon,[data-mode=dark] .czsearch kbd,[data-mode=dark] .czgd,[data-mode=dark] .czempty,[data-mode=dark] .czcap,[data-mode=dark] .czmut,[data-mode=dark] .czfl{color:var(--v-t4)}
+[data-mode=dark] .czsearch kbd,[data-mode=dark] .czcap.box,[data-mode=dark] .czpath{border-color:rgba(255,255,255,.12)}
+[data-mode=dark] .czg summary>.icon,[data-mode=dark] .czhi .icon,[data-mode=dark] .czsk-h>.icon,[data-mode=dark] .czp,[data-mode=dark] .czdesc,[data-mode=dark] .czstat{color:var(--v-t2)}
+[data-mode=dark] .cztag{background:rgba(255,255,255,.07);color:var(--v-t2)}
+[data-mode=dark] .cztg{background:rgba(255,255,255,.2)}
+[data-mode=dark] .cztg.on{background:rgb(70,140,230)}
+[data-mode=dark] .czdiv{background:rgba(255,255,255,.08)}
+[data-mode=dark] .czok{background:var(--v-okbg);color:var(--v-okfg)}
+[data-mode=dark] .czbad{background:var(--v-bdbg);color:var(--v-bdfg)}
+[data-mode=dark] .czhi{background:rgba(255,255,255,.06)}
+[data-mode=dark] .czstat b,[data-mode=dark] .czmore{color:var(--v-t0)}
+[data-mode=dark] .czmd{border-color:rgba(255,255,255,.1)}
+[data-mode=dark] .czsr:hover .nm,[data-mode=dark] .czit.click:hover .nm{text-decoration-color:rgba(255,255,255,.3)}
+[data-mode=dark] .cztoast{background:var(--v-t0);color:var(--v-bg1)}
+[data-mode=dark] .k11lnk{color:var(--v-link)}
+
+/* dark mode for styles that fix a light-theme colour with !important (cs9.css) */
+html[data-mode=dark] .csm,html[data-mode=dark] .cs9-menu{color:var(--cs-t0)!important;box-shadow:var(--cs-shadow-pop)!important}
+html[data-mode=dark] .csm .mi:hover,html[data-mode=dark] .csm .mi.hov,html[data-mode=dark] .cs9-menu .mi:hover{background:hsl(0 0% 100% / .06)!important}
+html[data-mode=dark] .csm .mi .r,html[data-mode=dark] .csm .mi .two small,html[data-mode=dark] .csm .note,html[data-mode=dark] .csm .infoi,html[data-mode=dark] .csm .mi>svg.icon:has(use[href="#i-half"]),html[data-mode=dark] #seff{color:var(--cs-t5)!important}
+html[data-mode=dark] .csm .mi .r>svg.icon{color:var(--cs-t5)}
+html[data-mode=dark] .csm .badge{color:var(--cs-t3)!important}
+html[data-mode=dark] #smic,html[data-mode=dark] .vbar .ibtn,html[data-mode=dark] .vbar .ibtn>.ai,html[data-mode=dark] .mfoot .ibtn,html[data-mode=dark] .gcard .gp>pre,html[data-mode=dark] .cs9-sec h2 .ai{color:var(--cs-t2)!important}
+html[data-mode=dark] .vbar .vstep{background:var(--cs-card)!important}
+html[data-mode=dark] .vbar .vstep>button>.ai{color:var(--cs-t0)!important}

@@ -1,0 +1,222 @@
+/* 1.5.2 — Customize → Memory, measured against Claude Science's Memory screen (light, 1712px window):
+   toolbar px16 pt12 · search 360×32 · "On" 13/17 rgb(55,55,52) · ghost "Clear all" 28px
+   panel mt12 mx16 mb16, radius 12, 0.5px rgba(31,31,30,.15), bg rgb(253,253,252) · sidebar 220, sections p8 gap2
+   items 36px (py8 px10, 13/20, gap10, radius 8) · detail header px16 py12, title 15/20 500 · rows py8 px8 radius 8 */
+#cz .czbody:has(.m13page){padding:0!important;display:flex;flex-direction:column;overflow:hidden}
+.m13page{display:flex;flex-direction:column;height:100%;min-height:0}
+.m13bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 16px 0}
+.m13sw{display:flex;min-width:0;flex:1}
+.m13search{display:flex;align-items:center;gap:8px;width:360px;max-width:100%;height:32px;padding:0 12px;border-radius:8px;box-sizing:border-box;
+  background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px hsl(0 0% 4.3% / .1);cursor:text}
+.m13search .ai,.m13search .icon{font-size:16px;width:16px;height:16px;color:rgb(137,135,129);flex-shrink:0}
+.m13search input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11);padding:0}
+.m13search input::placeholder{color:rgb(137,135,129)}
+.m13search:focus-within{box-shadow:inset 0 0 0 1px rgb(42,120,214)}
+.m13on{display:flex;align-items:center;gap:8px;font:400 13px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52)}
+.m13on .cztg{margin:0}
+.m13btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;border:0;cursor:pointer;
+  font:400 14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11);background:transparent;white-space:nowrap;flex-shrink:0}
+.m13btn .ai{font-size:20px;font-weight:433.25;line-height:20px;color:rgb(11,11,11)}
+.m13btn .icon{width:16px;height:16px}
+.m13btn.ghost:hover:not(:disabled){background:rgba(11,11,11,.05)}
+.m13btn.sec{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px hsl(0 0% 4.3% / .1),0 1px 2px rgba(0,0,0,.05)}
+.m13btn.sec:hover:not(:disabled){background:rgba(11,11,11,.04)}
+.m13btn.pri{background:rgb(11,11,11);color:#fff}
+.m13btn:disabled{opacity:.4;cursor:default}
+.m13ban{margin:12px 16px 0;display:flex;align-items:flex-start;gap:12px;border-radius:8px;border:.5px solid rgba(31,31,30,.15);background:rgb(253,253,252);
+  padding:12px 16px;font:400 12px/1.625 "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52)}
+.m13ban p{margin:0;flex:1;min-width:0}
+.m13panel{margin:12px 16px 16px;display:flex;flex:1;min-height:0;overflow:hidden;border-radius:12px;border:.5px solid rgba(31,31,30,.15);background:rgb(253,253,252)}
+.m13side{width:220px;flex-shrink:0;display:flex;flex-direction:column;overflow-y:auto;border-right:.5px solid rgba(31,31,30,.15)}
+.m13sec{display:flex;flex-direction:column;gap:2px;padding:8px}
+.m13sec+.m13sec{border-top:.5px solid rgba(31,31,30,.15)}
+.m13grp{display:flex;flex-direction:column;gap:2px}
+.m13it{display:flex;width:100%;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:0;background:none;text-align:left;cursor:pointer;
+  font:400 13px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52);transition:background-color .15s,color .15s;box-sizing:border-box}
+.m13it:hover:not(:disabled){background:rgb(244,244,241);color:rgb(31,31,30)}
+.m13it.on{background:rgb(244,244,241);font-weight:500;color:rgb(18,18,18)}
+.m13it.nest{padding-left:32px}
+.m13it:disabled{opacity:.5;cursor:default}
+.m13it .m13i{flex-shrink:0}
+.m13it .l{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m13it .n{flex-shrink:0;font-size:11px;font-variant-numeric:tabular-nums;color:rgb(123,121,116);font-weight:400}
+.m13it.on .n{color:rgb(55,55,52)}
+.m13main{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;background:#fff}
+.m13hd{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 16px;background:#fff;border-bottom:.5px solid rgba(31,31,30,.15)}
+.m13hd .tx{min-width:0;flex:1}
+.m13hd h3{margin:0;font:500 15px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m13hd .s{margin-top:2px;font:400 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.m13hd .ac{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.m13lnk{display:inline-flex;align-items:center;gap:4px;color:rgb(42,120,214);cursor:pointer;text-decoration:none}
+.m13lnk:hover{text-decoration:underline}.m13lnk .ai{font-size:12px}
+.m13list{flex:1;overflow-y:auto;padding:8px 16px}
+.m13row{margin:0 -8px;padding:8px;border-radius:8px;cursor:pointer;user-select:none}
+.m13row:hover{background:rgb(244,244,241)}
+.m13rin{display:flex;min-width:0;align-items:flex-start;gap:12px}
+.m13auto{flex-shrink:0;font:400 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.m13b{min-width:0;flex:1}
+.m13b .t{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11)}
+.m13row.open .m13b .t{white-space:pre-wrap;word-break:break-word;overflow:visible}
+.m13b mark{border-radius:2px;background:rgb(42,120,214);color:inherit;padding:0 1px}
+.m13badge{flex-shrink:0;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:20px;padding:0 6px;border-radius:5.5px;
+  font:500 12px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52);background:rgba(11,11,11,.06)}
+.m13acts{display:flex;flex-shrink:0;align-items:center;gap:4px}
+.m13ib{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:none;cursor:pointer;color:rgb(11,11,11);padding:0}
+.m13ib .ai{font-size:20px;font-weight:433.25;line-height:20px}
+.m13ib .icon{width:16px;height:16px}
+.m13ib:hover{background:rgba(11,11,11,.05)}
+.m13ib.del{color:rgb(142,38,38)}
+.m13row .m13acts .m13ib{opacity:0}
+.m13row:hover .m13acts .m13ib,.m13row .m13ib:focus-visible{opacity:1}
+.m13row.pend{opacity:.6;cursor:default}
+.m13new,.m13edit{padding:8px 0}
+.m13ta,.m13in{width:100%;box-sizing:border-box;resize:none;overflow:hidden;border-radius:6px;border:.5px solid rgba(31,31,30,.15);background:#fff;padding:8px 12px;
+  font:400 14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11);outline:0;transition:border-color .15s}
+.m13ta:focus,.m13in:focus{border-color:rgb(42,120,214)}
+.m13ta::placeholder,.m13in::placeholder{color:rgb(137,135,129)}
+.m13err{margin:4px 0 0;font:400 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(181,51,51)}
+.m13empty{padding:24px 0;margin:0;font:400 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.m13empty.err{color:rgb(181,51,51)}
+.m13none{padding:32px 0;text-align:center;font:400 13px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.m13res{flex:1}
+.m13cm{font:400 14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52);margin-bottom:16px}
+/* New category / Edit category page */
+.m13cat{padding:12px 16px 28px;max-width:760px;display:flex;flex-direction:column;gap:16px}
+.m13gd{margin:0;font:400 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.m13cat .f{display:flex;flex-direction:column;gap:6px}
+.m13cat .f label{font:500 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.m13cat .f.row{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+.m13cat .f.row .t{font:400 14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11)}
+.m13cat .f.row .d{font:400 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.m13cat .m13in{height:32px;padding:0 12px}
+.m13cat .m13ta2{height:auto;min-height:72px;padding:8px 12px;overflow:auto}
+.m13cerr{display:flex;gap:8px;border-radius:6px;border:1px solid rgb(240,190,190);background:rgb(253,240,240);padding:8px 12px;font:400 12px/16px "Anthropic Sans",system-ui,sans-serif;color:rgb(181,51,51)}
+.m13cf{display:flex;justify-content:flex-end;gap:8px}
+/* dark mode */
+[data-mode=dark] .m13search{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+[data-mode=dark] .m13search input,[data-mode=dark] .m13btn,[data-mode=dark] .m13btn .ai,[data-mode=dark] .m13hd h3,[data-mode=dark] .m13b .t,[data-mode=dark] .m13ib,[data-mode=dark] .m13cat .f.row .t{color:rgb(236,236,234)}
+[data-mode=dark] .m13on,[data-mode=dark] .m13it,[data-mode=dark] .m13cm,[data-mode=dark] .m13ban{color:rgb(194,192,186)}
+[data-mode=dark] .m13panel,[data-mode=dark] .m13ban{background:rgb(38,38,36);border-color:rgba(255,255,255,.12)}
+[data-mode=dark] .m13side,[data-mode=dark] .m13sec+.m13sec,[data-mode=dark] .m13hd{border-color:rgba(255,255,255,.12)}
+[data-mode=dark] .m13main,[data-mode=dark] .m13hd{background:rgb(31,31,30)}
+[data-mode=dark] .m13it:hover:not(:disabled),[data-mode=dark] .m13it.on,[data-mode=dark] .m13row:hover{background:rgba(255,255,255,.06);color:rgb(236,236,234)}
+[data-mode=dark] .m13ta,[data-mode=dark] .m13in{background:rgb(31,31,30);color:rgb(236,236,234);border-color:rgba(255,255,255,.15)}
+[data-mode=dark] .m13btn.pri{background:rgb(236,236,234);color:rgb(31,31,30)}
+[data-mode=dark] .m13ib.del{color:rgb(240,120,120)}
+/* CS buttons: the 20px icon sits 4px into the left padding (-ms-1) with a 4px gap (gap-1): Clear all 93px, Add 67px */
+.m13btn{gap:4px}.m13btn>.ai:first-child,.m13btn>.icon:first-child{margin-left:-4px}
+.m13it .ai{font-size:16px;font-weight:533.25;line-height:16px;width:16px;flex-shrink:0;color:inherit}
+/* text-footnote is 13/17 in Claude Science; its links are rgb(24,79,149) with a 16px arrow */
+.m13hd .s,.m13gd,.m13empty,.m13err{font-size:13px;line-height:17px}
+.m13lnk{color:rgb(24,79,149)}
+.m13lnk svg{width:16px;height:16px;flex-shrink:0}
+[data-mode=dark] .m13lnk{color:rgb(120,170,235)}
+.m13clr{width:22px;height:22px;margin-right:-7px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:3px;background:none;cursor:pointer;color:rgb(11,11,11);padding:0;flex-shrink:0}
+.m13clr[hidden]{display:none}
+.m13clr .ai{font-size:20px;font-weight:433.25;line-height:20px}.m13clr .icon{width:14px;height:14px}
+.m13clr:hover{background:rgba(11,11,11,.05)}
+.m13b mark{background:rgb(205,226,251);color:rgb(11,11,11)}
+[data-mode=dark] .m13b mark{background:rgba(42,120,214,.35);color:inherit}
+[data-mode=dark] .m13clr{color:rgb(236,236,234)}
+/* category page, measured: pt12 px16 pb28, blocks 16 apart, label 12/17 500 then 6, inputs 32 (textarea 76) radius 8 */
+#cz .czbody:has(.m13cat){padding:0!important}
+.m13cat{padding:12px 16px 28px;gap:16px}
+.m13cat .f label{font-size:12px;line-height:17px}
+.m13cat .m13in{border:0;border-radius:8px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px hsl(0 0% 4.3% / .1)}
+.m13cat .m13in:focus{box-shadow:inset 0 0 0 1px rgb(249,249,247),0 0 0 1px rgb(42,120,214),0 0 6px 1px rgb(205,226,251)}
+.m13cat .m13ta2{height:76px;min-height:76px;resize:vertical}
+.m13cat .f.row .tx{min-width:0}
+.m13cat .f.row .d{font-size:13px;line-height:17px}
+.m13cf{align-items:center;padding-top:4px}
+.m13used{margin-right:auto;font:400 13px/17px "Anthropic Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgb(137,135,129)}
+.m13cerr{align-items:flex-start}.m13cerr p{margin:0;flex:1;min-width:0}
+[data-mode=dark] .m13cat .m13in{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.m13cat .f:has(.m13ta2){padding-bottom:5px}   /* CS's inline-block textarea leaves 5px under it */
+#m13cerr:empty{display:none}
+/* Specialists, measured: headers 15/20 580 with a 13/17 sub, rows 36 high (pad 8, -8 margins, radius 8), 16px glyph rgb(109,107,103), name 15/20 */
+.s13sel{width:192px;justify-content:space-between}
+.s13sec.sep{margin-top:12px;border-top:.5px solid rgba(31,31,30,.15);padding-top:12px}
+.s13hd{display:flex;flex-direction:column;padding:6px 0;background:inherit}
+.s13hd .h{font:580 15px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11)}
+.s13hd .d{font:400 13px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.s13r{display:flex;align-items:center;gap:10px;margin:0 -8px;padding:8px;border-radius:8px;cursor:pointer;transition:background .15s}
+.s13r:hover{background:rgb(244,244,241)}
+.s13r.off{opacity:.55}
+.s13r .l{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.s13r .n{font:400 15px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(18,18,18);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s13ic{display:inline-flex;width:16px;height:16px;align-items:center;justify-content:center;color:rgb(109,107,103);flex:none}
+.s13ic .icon{width:16px;height:16px}
+.cztg.dis{opacity:.4;pointer-events:none}
+.s13em{display:flex;flex-direction:column;align-items:center;gap:4px;padding:48px 0;text-align:center}
+.s13em b{font:500 15px/20px "Anthropic Sans",system-ui,sans-serif}.s13em span{font:13px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.s13det{display:flex;flex-direction:column;gap:12px}
+.s13dd{margin:0;font:13px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.s13row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.s13row .t{font:14px/20px "Anthropic Sans",system-ui,sans-serif}.s13row .d{font:13px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.s13h{font:500 12px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129);margin-top:4px}
+.s13sk{display:flex;flex-wrap:wrap;gap:6px}.s13sk span{font-size:12px;padding:2px 8px;border-radius:6px;background:rgb(244,244,241)}
+.s13ins{margin:0;white-space:pre-wrap;font:13px/19px ui-monospace,Menlo,monospace;padding:12px;border-radius:8px;background:rgb(248,248,246);border:.5px solid rgba(31,31,30,.15);max-height:420px;overflow:auto}
+[data-mode=dark] .s13r:hover{background:rgba(255,255,255,.06)}[data-mode=dark] .s13r .n,[data-mode=dark] .s13hd .h{color:rgb(236,236,234)}
+[data-mode=dark] .s13ins{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}[data-mode=dark] .s13sk span{background:rgba(255,255,255,.06)}
+.cztg[data-dis]{opacity:.4;pointer-events:none}
+#s13l{margin-top:-6px}
+.s13hd{gap:2px;padding:6px 0 7px}.s13sec.sep .s13hd{padding-bottom:6px}
+.s13r{min-height:39px;box-sizing:border-box}
+.s13sel{width:192px;min-width:192px}
+#s13add>.icon:first-child,#s13add>span:first-child{margin-left:-4px}
+#s13f.czsel{width:192px;min-width:192px;max-width:192px}
+#s13add>span:last-child{margin-left:-4px}
+#czfilt.czsel{width:192px;min-width:192px;max-width:192px}
+#c13f.czsel{width:192px;min-width:192px;max-width:192px}
+#c13add>span:first-child{margin-left:-4px}#c13add>span:last-child{margin-left:-4px}
+.c13ic{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border-radius:4px;border:.5px solid rgba(31,31,30,.15);color:rgb(109,107,103);flex:none;margin-right:10px}
+.c13ok{display:inline-flex;color:rgb(109,107,103)}
+.c13st{font:13px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}.c13st.bad{color:rgb(142,38,38)}
+.c13ic{margin-right:2px}
+/* shared settings blocks (Compute and others), measured on Claude Science: intro 14/20 max 640, headers 15/20 580 with 13/17 subs, items 14/20, notes 13/17 max 440 */
+#cz .czp{font-size:14px;line-height:20px;max-width:640px;margin:-4px 0 28px}
+#cz .czsec{margin:0 0 20px;align-items:flex-start}
+#cz .czsec b{font-size:15px;line-height:20px;font-weight:580}
+#cz .czsec .czgd{font-size:13px;line-height:17px;margin-top:2px}
+#cz .czit{padding:1px 0;font-size:14px}
+#cz .czit .nm{font-size:14px;line-height:20px;margin-bottom:4px}
+#cz .czit .czgd{font-size:13px;line-height:17px;max-width:440px}
+#cz .czit>div:only-child .nm:only-child,#cz .czit>.nm{margin-bottom:0}
+#cz .czdiv{height:.5px;background:rgba(31,31,30,.15);margin:18px 0}
+#cz .czok{font-size:12px;line-height:15px;padding:.5px 6px;border-radius:4px}
+#cz .czsec>div:first-child{flex:1 1 auto;min-width:0}
+#cz .czsec b{display:block}
+#cz .czguide{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:10px 12px;border-radius:8px;background:rgb(244,244,241);font:13px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52)}
+#cz .czguide .czlink{all:unset;cursor:pointer;color:rgb(24,79,149);font-weight:500}
+[data-mode=dark] #cz .czguide{background:rgba(255,255,255,.06);color:rgb(200,198,192)}
+/* Add SSH host, measured: intro 13/~19.5, labels 12/17 500, fields 32, notes 11px, segmented 32 */
+.h13{display:flex;flex-direction:column;gap:16px;padding:12px 16px 28px;max-width:760px}
+#cz .czbody:has(.h13){padding:0!important}
+.h13 code{font-family:ui-monospace,Menlo,monospace;font-size:.95em}
+.h13i{margin:0;font:13px/1.625 "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52)}
+.h13 .f{display:flex;flex-direction:column;gap:6px}
+.h13 .f>label,.h13 .f2>label{font:500 12px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129)}
+.h13 .m13in{height:32px;box-sizing:border-box;padding:0 12px;font:14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(11,11,11);border:0;border-radius:8px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px hsl(0 0% 4.3% / .1);outline:none}
+.h13 .m13in:focus{box-shadow:inset 0 0 0 1px rgb(249,249,247),0 0 0 1px rgb(42,120,214),0 0 6px 1px rgb(205,226,251)}
+.h13 textarea.m13in{height:70px;padding:8px 12px;resize:vertical}
+.h13sel{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 8px;border-radius:8px;box-shadow:inset 0 0 0 1px hsl(0 0% 4.3% / .1);background:rgba(255,255,255,.5);font:14px/20px "Anthropic Sans",system-ui,sans-serif;color:rgb(137,135,129);cursor:pointer}
+.h13sel span.v{color:rgb(11,11,11)}
+.h13seg{display:inline-flex;align-self:flex-start;padding:2px;border-radius:8px;background:rgb(240,240,236);gap:2px}
+.h13seg button{all:unset;cursor:pointer;height:28px;padding:0 10px;border-radius:6px;font:14px/28px "Anthropic Sans",system-ui,sans-serif;color:rgb(123,121,116)}
+.h13seg button.on{background:#fff;color:rgb(11,11,11);box-shadow:0 0 0 .5px rgba(31,31,30,.15),0 1px 2px rgba(0,0,0,.06)}
+.h13s{margin:0;font:11px/1.625 "Anthropic Sans",system-ui,sans-serif;color:rgb(123,121,116)}
+.h13adv{border:.5px solid rgba(31,31,30,.15);border-radius:8px;background:#fff;padding:8px 12px}
+.h13adv summary{cursor:pointer;user-select:none;font:500 11.5px/17px "Anthropic Sans",system-ui,sans-serif;color:rgb(55,55,52)}
+.h13adv .in{display:flex;flex-direction:column;gap:12px;padding-top:12px}
+.h13adv .f2{display:flex;flex-direction:column;gap:4px}.h13adv .f2 p{margin:0;font-size:10.5px;color:rgb(123,121,116)}
+.h13g{all:unset;cursor:pointer;color:rgb(24,79,149);font-weight:500}
+.h13f{display:flex;justify-content:flex-end;padding-top:4px}
+.h13e .t{font-weight:500}.h13e p{margin:0}.h13e p+p{margin-top:2px;word-break:break-word}
+[data-mode=dark] .h13i{color:rgb(200,198,192)}[data-mode=dark] .h13adv{background:transparent;border-color:rgba(255,255,255,.12)}
+[data-mode=dark] .h13seg{background:rgba(255,255,255,.06)}[data-mode=dark] .h13seg button.on{background:rgba(255,255,255,.12);color:#eee}
+[data-mode=dark] .h13 .m13in,[data-mode=dark] .h13sel{background:rgba(255,255,255,.04);color:#eee;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.h13 .f:has(textarea){padding-bottom:5px}
+#h13err:empty{display:none}
+.h13seg{margin-top:0}
+/* v1.5.3: "About you", categories and "New category" use 20px glyphs set 2px further out, as Claude Science does */
+.m13side .m13it>.ai{font-size:20px!important;width:20px;height:20px;line-height:20px;margin-left:-2px;display:inline-flex;align-items:center;justify-content:center;flex:none}

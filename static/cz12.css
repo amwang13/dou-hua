@@ -1,0 +1,468 @@
+/* Dou Hua — v12 styles: account menu, project menu and dialogs, Settings → General, the
+   "previously saved work" dialog, tooltips, notifications and "Where you left off". Sizes, colours and
+   shadows are the ones measured in Claude Science. */
+
+/* ---------------------------------------------------------------- account menu (gear, home organization button) */
+.cs9-menu.acct12m{width:198px;min-width:0;padding:4px!important;box-shadow:0 0 0 1px hsl(0 0% 4.3%/.1),0 8px 24px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.08)!important}
+.acct12m .who12{padding:4px 10px;font:500 13px/17px "Anthropic Sans",sans-serif;color:rgb(137,135,129);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct12m .mi{padding:6px 10px!important;min-height:32px}
+.acct12m .mi.acct12{padding:6px 10px 7px!important;min-height:50px;gap:8px!important}
+.acct12m .mi.acct12.cur{cursor:default}
+.acct12m .sep{margin:4px 10px!important}
+.av12{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.av12.sq{border-radius:6px;background:rgba(255,255,255,.6);border:.5px solid rgba(31,31,30,.15)}
+.av12.sq .ai{font-size:20px;color:rgb(55,55,52)!important}
+.av12.rd{border-radius:50%;background:rgb(18,18,18);color:#fff;font:500 14px/1 "Anthropic Sans",sans-serif}
+.acct12 .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.acct12 .tx .t{font:400 14px/20px "Anthropic Sans",sans-serif;color:var(--cs-t0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct12 .tx .s{font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(137,135,129);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct12 .chk{flex:none;margin-left:auto;margin-right:-4px;color:rgb(42,120,214)}
+.acct12 .chk .ai{color:rgb(42,120,214)!important;font-weight:566.5}
+[data-mode=dark] .acct12m .who12,[data-mode=dark] .acct12 .tx .s{color:hsl(48 5% 57%)}
+[data-mode=dark] .av12.sq{background:rgba(255,255,255,.06);border-color:rgba(222,220,209,.15)}
+[data-mode=dark] .av12.sq .ai{color:hsl(55 9% 74%)!important}
+[data-mode=dark] .av12.rd{background:rgb(240,239,236);color:rgb(18,18,18)}
+[data-mode=dark] .cs9-menu.acct12m{box-shadow:0 0 0 1px hsl(0 0% 100%/.1),0 8px 24px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.3)!important}
+
+/* ---------------------------------------------------------------- project switcher rows */
+.cs9-menu .mi.pmi12{align-items:flex-start}
+.pmi12 .pt{display:flex;flex-direction:column;min-width:0;flex:1}
+.pmi12 .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmi12 .sub{display:block;max-width:224px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot12{flex:none;width:8px;height:8px;border-radius:50%;background:rgb(42,120,214);margin:6px 0 0 auto}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------------------------------------------------------------- project settings / new project / contact email */
+.pd12{display:flex;flex-direction:column;gap:16px}
+.pd12 .f{display:flex;flex-direction:column}
+.pd12 .lab{font:500 14px/14px "Anthropic Sans",sans-serif;color:rgb(11,11,11);margin:0 0 8px}
+.pd12 .inp{box-sizing:border-box;display:block;width:100%;border:0;border-radius:8px;background:rgba(255,255,255,.5);color:rgb(11,11,11);
+  box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1);font:400 14px/20px "Anthropic Sans",sans-serif;outline:none}
+.pd12 input.inp{height:32px;padding:0 12px}
+.pd12 textarea.inp{padding:8px 12px;resize:none}
+.pd12 .inp:focus{box-shadow:inset 0 0 0 1px rgb(249,249,247),0 0 0 1px rgb(42,120,214),0 0 6px 1px rgb(205,226,251)}
+.pd12 .inp::placeholder{color:rgb(137,135,129)}
+.pd12 .hint{margin:8px 0 0;font:400 13px/17.875px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+.pd12-err{margin:0;font:400 13px/17.875px "Anthropic Sans",sans-serif;color:var(--cs-danger)}
+.pd12-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.pd12-foot .cs9-btn{height:32px;padding:0 12px;font:500 14px/20px "Anthropic Sans",sans-serif}
+[data-mode=dark] .pd12 .lab{color:hsl(60 14% 97%)}
+[data-mode=dark] .pd12 .inp{background:rgba(255,255,255,.04);color:hsl(60 14% 97%);box-shadow:inset 0 0 0 1px rgba(222,220,209,.15)}
+[data-mode=dark] .pd12 .hint,[data-mode=dark] .pd12 .inp::placeholder{color:hsl(48 5% 57%)}
+
+/* Claude Science's form dialog (Project settings / New project): 576 wide, title bar, body, footer, hairlines */
+.cs9-scrim.md12s{background:rgba(0,0,0,.5);animation:md12in .15s ease-out}
+@keyframes md12in{from{opacity:0}to{opacity:1}}
+.md12{box-sizing:border-box;display:flex;flex-direction:column;max-height:calc(100vh - 32px);background:rgb(253,253,252);border:1px solid rgba(31,31,30,.15);border-radius:12px;
+  box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);overflow:hidden;color:rgb(18,18,18)}
+.md12 .hd{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid rgba(31,31,30,.15)}
+.md12 .hd h2{flex:1;min-width:0;margin:0;font:580 18px/28px "Anthropic Sans",sans-serif;color:rgb(18,18,18)}
+.md12 .hd .x{all:unset;box-sizing:border-box;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:rgb(55,55,52);cursor:pointer}
+.md12 .hd .x:hover{background:rgba(31,31,30,.06);color:rgb(11,11,11)}
+.md12 .hd .x .ai{font-size:20px}
+.md12 .bd{padding:20px;overflow:auto}
+.md12 .ft{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid rgba(31,31,30,.15)}
+.md12-cancel,.md12-pri{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:8px 16px;border-radius:8px;font:400 14px/19.6px "Anthropic Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.md12-cancel{color:rgb(55,55,52)}
+.md12-cancel:hover{background:rgb(240,240,236);color:rgb(11,11,11)}
+.md12-pri{min-width:80px;font-weight:500;color:#fff;background:rgb(18,18,18)}
+.md12-pri:hover{background:rgb(55,55,52)}
+.md12-pri:disabled{opacity:.4;cursor:default}
+[data-mode=dark] .md12{background:hsl(60 3% 11%);border-color:rgba(222,220,209,.15);color:hsl(60 14% 97%)}
+[data-mode=dark] .md12 .hd,[data-mode=dark] .md12 .ft{border-color:rgba(222,220,209,.15)}
+[data-mode=dark] .md12 .hd h2{color:hsl(60 14% 97%)}
+[data-mode=dark] .md12 .hd .x,[data-mode=dark] .md12-cancel{color:hsl(55 9% 74%)}
+[data-mode=dark] .md12-pri{background:hsl(60 14% 97%);color:rgb(11,11,11)}
+
+/* Settings → Contact email: Claude Science edits it in place */
+.k12ced{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
+.k12ced[hidden]{display:none}
+.k12ced .nt{margin:0;white-space:pre-wrap;font:400 13px/1.55 "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+.k12ced .err{font:400 13px/17px "Anthropic Sans",sans-serif;color:var(--cs-danger)}
+.k12inp{box-sizing:border-box;width:100%;height:32px;padding:0 12px;border:0;border-radius:8px;background:rgba(255,255,255,.5);color:rgb(11,11,11);
+  box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1);font:400 14px/20px "Anthropic Sans",sans-serif;outline:none}
+.k12inp:focus{box-shadow:inset 0 0 0 1px rgb(249,249,247),0 0 0 1px rgb(42,120,214),0 0 6px 1px rgb(205,226,251)}
+.k12inp::placeholder{color:rgb(137,135,129)}
+.k12 .k11btn.pri{background:rgb(11,11,11);color:#fff;box-shadow:none;font-weight:500}
+.k12 .k11btn.pri:hover{background:rgb(55,55,52)}
+.k12 .k11btn.pri:disabled{opacity:.4;cursor:default}
+[data-mode=dark] .k12inp{background:rgba(255,255,255,.04);color:hsl(60 14% 97%);box-shadow:inset 0 0 0 1px rgba(222,220,209,.15)}
+[data-mode=dark] .k12ced .nt{color:hsl(48 5% 57%)}
+[data-mode=dark] .k12 .k11btn.pri{background:hsl(60 14% 97%);color:rgb(11,11,11)}
+
+/* ---------------------------------------------------------------- Settings → General (Claude Science's metrics) */
+.k12 .k12h{margin-bottom:12px}
+.k12 .k11row{padding:8px 0;gap:28px;align-items:center}
+.k12 .k11row.top{align-items:flex-start}
+.k12 .k11row.wide .d{max-width:none}
+.k12 .k11row .tx{gap:4px}
+.k12 .d{max-width:440px}
+.k12 .k11row>.k12combo,.k12 .k11row>.k12chipsel,.k12 .k11row>.k12btns,.k12 .k11row>.k12id,.k12 .k11row>.k11btn,.k12 .k11row>a.k11btn{flex:none;margin-top:0}
+.k12 .k11btn{height:28px;padding:0 10px;gap:6px;border:0;border-radius:7px;background:rgba(255,255,255,.1);font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(11,11,11);
+  box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1),0 1px 2px rgba(0,0,0,.05);text-decoration:none}
+.k12 .k11btn:hover{background:rgba(11,11,11,.04)}
+.k12 .k11btn .ai{font-size:16px}
+.k12dot{margin:0 8px;color:rgb(137,135,129)}
+.k12link{color:rgb(24,79,149);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.k12link:hover{text-decoration:underline;text-underline-offset:3px}
+.k12link .ai{font-size:14px;color:inherit!important}
+.k12em{margin-left:8px;color:rgb(82,81,78)}
+.k12btns{display:inline-flex;gap:8px}
+.k12id{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5.5px;cursor:pointer;background:hsl(0 0% 4.3%/.05);
+  font:500 12px/15px "Anthropic Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:rgb(82,81,78);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k12id:hover{background:hsl(0 0% 4.3%/.08)}
+.k12combo{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.1);
+  box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1),0 1px 2px rgba(0,0,0,.05);font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(11,11,11);cursor:pointer;white-space:nowrap}
+.k12combo:hover{background:rgba(11,11,11,.04)}
+.k12combo svg{color:rgb(123,121,116);flex:none}
+.k12combo .k12eff{color:rgb(123,121,116);margin-left:-2px}
+.k12chipsel{display:inline-flex;align-items:center;gap:6px;height:32px;padding-right:5px;box-sizing:border-box;border-radius:8px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1)}
+.k12chipsel.none{padding-right:0}
+.k12cs{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;height:32px;padding:0 0 0 8px;font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(11,11,11);cursor:pointer;white-space:nowrap}
+.k12chipsel.none .k12cs{padding:0 12px;color:rgb(123,121,116)}
+.k12cx{all:unset;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;color:rgb(11,11,11);cursor:pointer}
+.k12cx:hover{background:rgba(11,11,11,.06)}
+.k12cx .ai{color:inherit!important}
+.k12radios{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+.k12radio{all:unset;display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.k12radio .rd{flex:none;width:20px;height:20px;border-radius:9999px;box-sizing:border-box;box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.2);background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center}
+.k12radio.on .rd{background:rgb(42,120,214);box-shadow:none}
+.k12radio.on .rd::after{content:"";width:10px;height:10px;border-radius:9999px;background:#fff}
+.k12radio .tx{display:flex;flex-direction:column}
+.k12radio .t{font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(11,11,11)}
+.k12radio .d{font:400 13px/18px "Anthropic Sans",sans-serif;color:rgb(137,135,129);max-width:none}
+.k12about{font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(82,81,78)}
+.k12links{display:flex;flex-direction:row;align-items:center;gap:16px;padding:8px 0 0}
+.k12links a{font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(82,81,78);text-decoration:underline;text-decoration-color:rgba(82,81,78,.4);text-underline-offset:3px;display:inline-flex;align-items:center;gap:2px}
+.k12links a .ai{font-size:14px;color:inherit!important}
+[data-mode=dark] .k12 .k11btn,[data-mode=dark] .k12combo,[data-mode=dark] .k12cs,[data-mode=dark] .k12radio .t{color:hsl(60 14% 97%)}
+[data-mode=dark] .k12 .k11btn,[data-mode=dark] .k12combo{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(222,220,209,.15)}
+[data-mode=dark] .k12chipsel{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(222,220,209,.15)}
+[data-mode=dark] .k12cx{color:hsl(60 14% 97%)}
+[data-mode=dark] .k12id{background:rgba(250,250,247,.07);color:hsl(55 9% 74%)}
+[data-mode=dark] .k12em,[data-mode=dark] .k12about,[data-mode=dark] .k12links a{color:hsl(55 9% 74%)}
+[data-mode=dark] .k12link{color:rgb(120,170,235)}
+[data-mode=dark] .k12radio .rd{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(222,220,209,.25)}
+[data-mode=dark] .k12radio.on .rd{background:rgb(70,140,230);box-shadow:none}
+.k12lic .r{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:8px 0;border-bottom:.5px solid var(--cs-line)}
+.k12lic .r:last-child{border-bottom:0}
+.k12lic .n{font:500 14px/20px "Anthropic Sans",sans-serif;color:var(--cs-t0)}
+.k12lic .w{grid-row:2;font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+.k12lic .l{grid-row:1/3;grid-column:2;align-self:center;font:400 13px/17px "Anthropic Sans",sans-serif;color:var(--cs-t2)}
+.k12md{font:400 14px/22px "Anthropic Sans",sans-serif;color:var(--cs-t1);max-height:60vh;overflow:auto}
+.k12md h1{font:500 20px/28px "Anthropic Sans",sans-serif;margin:0 0 8px}
+.k12md h2{font:580 15px/20px "Anthropic Sans",sans-serif;margin:16px 0 6px}
+.k12md ul{padding-left:20px;margin:4px 0}
+.k12md code{font:400 12.5px ui-monospace,Menlo,monospace;background:var(--cs-hover);border-radius:4px;padding:1px 4px}
+
+/* the searchable model picker and the small option lists */
+.cs9-menu.k12pick{padding:4px!important}
+.k12srch{padding:4px 4px 6px}
+.k12srch input{box-sizing:border-box;width:100%;height:32px;border:.5px solid rgba(31,31,30,.15);border-radius:8px;background:transparent;color:var(--cs-t0);
+  font:400 14px/20px "Anthropic Sans",sans-serif;padding:0 10px;outline:none}
+.k12srch input:focus{border-color:rgb(42,120,214)}
+.k12opts{max-height:320px;overflow:auto}
+.cs9-menu .mi.k12opt .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.cs9-menu .mi.k12opt .s{font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+.cs9-menu .mi.k12opt .chk{margin-left:auto;color:rgb(42,120,214)}
+.cs9-menu .mi.k12opt .chk .ai{color:rgb(42,120,214)!important}
+.k12none{padding:8px 10px;font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+
+/* response font: Anthropic Serif for Claude's answers */
+html.k12serif .prose,html.k12serif .cmsg .md,html.k12serif .k12md{font-family:"Anthropic Serif",Georgia,"Songti SC",serif}
+
+/* ---------------------------------------------------------------- viewing another sign-in's folder */
+.k12viewing{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 12px;border-radius:8px;background:rgb(205,226,251);color:rgb(24,79,149);font:400 13px/17px "Anthropic Sans",sans-serif}
+.k12viewing .ai{color:inherit!important}
+.k12viewing a{margin-left:auto;color:inherit;font-weight:500;text-decoration:underline}
+[data-mode=dark] .k12viewing{background:rgba(42,120,214,.18);color:rgb(160,200,245)}
+
+/* ---------------------------------------------------------------- tooltips */
+.tip12{position:fixed;z-index:2000;pointer-events:none;max-width:320px;background:rgb(11,11,11);color:#fff;font:400 13px/18px "Anthropic Sans",sans-serif;
+  border-radius:6px;padding:3px 8px;opacity:0;transform:scale(.96);transition:opacity .12s cubic-bezier(.32,.72,0,1),transform .12s cubic-bezier(.32,.72,0,1)}
+.tip12.on{opacity:1;transform:none}
+[data-mode=dark] .tip12{background:rgb(245,244,241);color:rgb(11,11,11)}
+
+/* ---------------------------------------------------------------- notifications */
+.note12{position:fixed;right:20px;bottom:20px;z-index:1500;display:flex;align-items:center;gap:8px;max-width:380px;padding:10px 10px 10px 14px;border-radius:12px;
+  background:var(--cs-card);color:var(--cs-t0);font:400 14px/20px "Anthropic Sans",sans-serif;
+  box-shadow:0 0 0 1px hsl(0 0% 4.3%/.1),0 8px 24px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.08);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.note12.on{opacity:1;transform:none}
+.note12 .ai{color:rgb(42,120,214)!important}
+.note12 span{flex:1;min-width:0}
+.note12 a{color:rgb(42,120,214);font-weight:500;text-decoration:none}
+.note12 button{all:unset;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;color:rgb(137,135,129)}
+.note12 button:hover{background:var(--cs-hover)}
+.toast12{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1500;padding:8px 14px;border-radius:8px;background:rgb(31,31,30);color:#fff;font:400 13px/18px "Anthropic Sans",sans-serif}
+
+/* ---------------------------------------------------------------- "Where you left off · N new" */
+.lo12{position:absolute;left:50%;top:12px;transform:translate(-50%,-8px);z-index:30;display:flex;align-items:center;height:32px;overflow:hidden;border-radius:9999px;background:hsl(var(--bg-000));
+  box-shadow:0 0 0 1px hsl(0 0% 4.3%/.1),0 2px 4px hsl(0 0% 4.3%/.07),0 6px 16px hsl(0 0% 4.3%/.08);opacity:0;pointer-events:none;transition:all .2s ease-out}
+.lo12.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.lo12 button{all:unset;display:inline-flex;align-items:center;height:32px;cursor:pointer;font:400 14px/20px "Anthropic Sans",sans-serif;transition:background-color .15s,color .15s}
+.lo12 .go{gap:6px;padding:0 6px 0 10px;border-radius:9999px 0 0 9999px;color:rgb(82,81,78)}
+.lo12 .x{padding:0 10px 0 4px;border-radius:0 9999px 9999px 0;color:rgb(137,135,129)}
+.lo12 .x:hover{color:rgb(82,81,78)}
+.lo12 button:hover{background:hsl(0 0% 4.3%/.05)}
+.lo12 .n{white-space:nowrap;border-radius:8px;padding:2px 6px;background:hsl(0 0% 4.3%/.1);font:400 11px/20px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+[data-mode=dark] .lo12{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.2),0 6px 16px rgba(0,0,0,.25)}
+[data-mode=dark] .lo12 .go{color:rgb(200,198,192)} [data-mode=dark] .lo12 .n{background:rgba(255,255,255,.1);color:rgb(160,158,152)} [data-mode=dark] .lo12 button:hover{background:rgba(255,255,255,.06)}
+#lastmsg.k12hide{display:none!important}
+.flash{animation:k12flash 1.6s ease-out}
+@keyframes k12flash{0%{background:rgba(42,120,214,.12)}100%{background:transparent}}
+
+/* ---------------------------------------------------------------- Claude Science's large dialog and its parts */
+.dlg12{box-sizing:border-box;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);overflow:auto;padding:24px;border-radius:12px;background:var(--cs-card);
+  box-shadow:0 0 0 1px hsl(0 0% 4.3%/.1),0 16px 48px rgba(0,0,0,.18)}
+.dlg12 .hd{display:flex;align-items:flex-start;gap:12px;margin-bottom:4px}
+.dlg12 .hd h2{flex:1;margin:0;max-width:440px;font:580 22px/28px "Anthropic Sans",sans-serif;color:var(--cs-t0);text-wrap:pretty}
+.dlg12 .hd .x{all:unset;flex:none;width:28px;height:28px;margin:-2px -4px 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;cursor:pointer;color:var(--cs-t0)}
+.dlg12 .hd .x:hover{background:var(--cs-hover)}
+.dlg12 .hd .x .ai{color:inherit!important}
+.rv12 .lead{margin:0 0 12px;max-width:440px;font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(82,81,78)}
+.rv12 .cbs{display:flex;flex-direction:column;gap:12px}
+.cb12{display:flex;align-items:flex-start;gap:8px;cursor:pointer;outline:none}
+.cb12 .bx{flex:none;box-sizing:border-box;width:20px;height:20px;border-radius:5px;border:1px solid hsl(0 0% 4.3%/.2);display:inline-flex;align-items:center;justify-content:center;color:transparent}
+.cb12 .bx .ai{font-size:16px;font-weight:700;color:transparent!important}
+.cb12[aria-checked=true] .bx{background:rgb(42,120,214);border-color:rgb(42,120,214)}
+.cb12[aria-checked=true] .bx .ai{color:#fff!important}
+.cb12:focus-visible .bx{box-shadow:0 0 0 3px rgba(42,120,214,.3)}
+.cb12 .tx{display:flex;flex-direction:column;min-width:0}
+.cb12 .t{font:400 14px/20px "Anthropic Sans",sans-serif;color:var(--cs-t0)}
+.cb12 .s{font:400 13px/17.875px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+.rv12 .none{margin:0;font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+.rv12 .note{margin:20px 0 0;font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(82,81,78)}
+.rv12 .ft,.dlg12 .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.b12{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;cursor:pointer;
+  font:500 14px/20px "Anthropic Sans",sans-serif;color:var(--cs-t0);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1),0 1px 2px rgba(0,0,0,.05)}
+.b12:hover{background:rgba(11,11,11,.04)}
+.b12.pri{background:rgb(11,11,11);color:#fff;box-shadow:none}
+.b12.pri:hover{background:rgb(55,55,52)}
+.b12.danger{background:rgb(142,38,38);color:#fff;box-shadow:none}
+.b12[disabled]{opacity:.4;cursor:default;pointer-events:none}
+[data-mode=dark] .rv12 .lead,[data-mode=dark] .rv12 .note{color:hsl(55 9% 74%)}
+[data-mode=dark] .cb12 .bx{border-color:rgba(222,220,209,.3)}
+[data-mode=dark] .b12{color:hsl(60 14% 97%);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(222,220,209,.15)}
+[data-mode=dark] .b12.pri{background:rgb(245,244,241);color:rgb(11,11,11)}
+
+/* ---------------------------------------------------------------- home: "Needs you / Running" cards (Claude Science: 134px tall) */
+.cs9-ncard .p{margin-top:4px!important;padding-bottom:4px}
+.cs9-ncard .cs9-badge{box-sizing:border-box;height:22px;gap:4px}
+
+/* ---------------------------------------------------------------- waiting for your approval (Claude Science's card, read only here) */
+.wait12{display:flex;align-items:center;gap:6px;margin:14px 0 4px;font:400 12px/16px "Anthropic Sans",sans-serif;color:rgb(55,55,52)}
+.wait12 svg{color:rgb(217,119,87);flex:none}
+/* a request the session was left waiting on: shown in place of the message box, as Claude Science shows it */
+.convwrap.ap12-on .dock .composer{display:none}
+.ap12{margin:0;padding:14px 16px 12px;border-radius:16px;background:#fff;border:.5px solid rgba(31,31,30,.15);font:400 14px/21px "Anthropic Sans",sans-serif;color:rgb(11,11,11)}
+.ap12 .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ap12 .t{flex:1;min-width:0;font:500 16.5px/22.275px "Anthropic Sans",sans-serif;color:rgb(18,18,18)}
+.ap12 .chips{display:inline-flex;gap:6px}
+.ap12 .chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1);font:500 12px/15px "Anthropic Sans",sans-serif;color:rgb(82,81,78)}
+.ap12 .msg{font:400 13.5px/20.25px "Anthropic Sans",sans-serif;color:rgb(18,18,18);overflow-wrap:anywhere}
+.ap12.u .msg{padding:4px 0}
+.ap12 .msg .dim{color:rgb(55,55,52)}
+.ap12 .msg.q{margin:2px 0 4px;white-space:pre-wrap}
+.ap12 .why{margin:10px 0 0;padding:8px 10px;border-radius:6px;background:rgb(244,244,241);font:400 11.5px/17.25px "Anthropic Sans",sans-serif;color:rgb(55,55,52)}
+.ap12 .codeh{all:unset;display:inline-flex;align-items:center;gap:4px;margin-top:10px;cursor:pointer;font:400 12px/16px "Anthropic Sans",sans-serif;color:rgb(55,55,52)}
+.ap12 .codeh[aria-expanded=false] .ai{transform:rotate(-90deg)}
+.ap12 .code{margin-top:8px;max-height:180px;overflow:auto;border-radius:8px;background:rgb(244,244,241);padding:8px 0}
+.ap12 .code ol{margin:0;padding:0 12px 0 0;list-style:none;counter-reset:ln;font:400 12.5px/19px "Anthropic Mono",ui-monospace,Menlo,monospace;color:rgb(11,11,11);white-space:pre}
+.ap12 .code li{counter-increment:ln}
+.ap12 .code li::before{content:counter(ln);display:inline-block;width:24px;margin-right:12px;text-align:right;color:rgb(137,135,129)}
+.ap12 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ap12 .acts{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ap12.u .acts{margin-top:9px}
+.ap12b{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:8px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;
+  font:500 14px/19.6px "Anthropic Sans",sans-serif;color:rgb(11,11,11);background:transparent;box-shadow:inset 0 0 0 1px hsl(0 0% 4.3%/.1);transition:background-color .15s ease-out}
+.ap12b:hover{background:hsl(0 0% 4.3%/.05)}
+.ap12b.pri{color:#fff;background:rgb(18,18,18);box-shadow:none}
+.ap12b.pri:hover{background:rgb(48,48,46)}
+.ap12b:focus-visible{outline:2px solid rgb(42,120,214);outline-offset:2px}
+.ap12b:disabled{opacity:.5;cursor:default}
+.ap12 .hint{margin-top:8px;font:400 11px/15px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+.ap12more{margin:6px 4px 0;font:400 11px/15px "Anthropic Sans",sans-serif;color:rgb(137,135,129)}
+[data-mode=dark] .ap12{background:hsl(60 3% 12%);border-color:rgba(255,255,255,.12);color:hsl(60 14% 97%)}
+[data-mode=dark] .ap12 .t,[data-mode=dark] .ap12 .msg{color:hsl(60 14% 97%)}
+[data-mode=dark] .ap12 .msg .dim{color:hsl(55 9% 74%)}
+[data-mode=dark] .ap12 .why,[data-mode=dark] .ap12 .code{background:rgba(255,255,255,.05);color:hsl(55 9% 74%)}
+[data-mode=dark] .ap12 .code ol{color:hsl(60 14% 97%)}
+[data-mode=dark] .ap12b{color:hsl(60 14% 97%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+[data-mode=dark] .ap12b:hover{background:rgba(255,255,255,.06)}
+[data-mode=dark] .ap12b.pri{color:rgb(18,18,18);background:hsl(60 14% 97%)}
+[data-mode=dark] .wait12,[data-mode=dark] .ap12 .codeh{color:hsl(55 9% 74%)}
+
+/* keyboard focus inside menus looks like hover, without the browser's outline */
+.cs9-menu:focus{outline:none}
+.cs9-menu .mi:focus{outline:none;background:var(--cs-hover)!important}
+.stale12{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-radius:12px;
+  background:var(--cs-card);box-shadow:0 0 0 1px hsl(0 0% 4.3%/.1),0 8px 24px rgba(0,0,0,.12);font:400 13px/18px "Anthropic Sans",sans-serif;color:rgb(11,11,11)}
+[data-mode=dark] .stale12{color:hsl(60 14% 97%)}
+
+/* Claude Science is still running this session: shown above the composer */
+.convwrap .dock .live12{display:flex;gap:8px;align-items:flex-start;max-width:790px;margin:0 auto 8px;padding:8px 12px;border-radius:10px;background:rgba(31,31,30,.04);font-size:12px;line-height:17px;color:rgb(55,55,52)}
+.convwrap .dock .live12 .spin12{flex:none;width:10px;height:10px;margin-top:3px;border-radius:50%;border:1.5px solid rgba(31,31,30,.2);border-top-color:rgb(55,55,52);animation:spin12 .9s linear infinite}
+@keyframes spin12{to{transform:rotate(360deg)}}
+html[data-mode="dark"] .convwrap .dock .live12{background:rgba(255,255,255,.06);color:rgb(200,198,190)}
+html[data-mode="dark"] .convwrap .dock .live12 .spin12{border-color:rgba(255,255,255,.2);border-top-color:rgb(200,198,190)}
+
+/* home: pinned mark, and the Archived / Deleted lists under the projects card */
+.cs9-prow .cs9-pin{display:inline-flex;align-items:center;margin-left:6px;color:var(--cs-t3,rgb(137,135,129))}
+.cs9-prow.off .nm > span:first-child{color:var(--cs-t2,rgb(94,93,89))}
+.cs9-archt{display:flex;align-items:center;gap:6px;margin:12px 0 8px;padding:0 4px;border:0;background:none;font:inherit;font-size:13px;line-height:20px;color:var(--cs-t2,rgb(94,93,89));cursor:pointer}
+.cs9-archt .n{color:var(--cs-t3,rgb(137,135,129))}
+.cs9-archt:hover{color:var(--cs-t1,rgb(18,18,18))}
+.cs9-card.cs9-arch{margin-top:0}
+/* 1.5.1: the request card as Claude Science draws it (badges, info note, numbered wrapping code, scope picker) */
+.ap12 .hd{align-items:flex-start;gap:14px;margin-bottom:10px}
+.ap12 .t{font:500 16.5px/1.35 "Anthropic Sans",sans-serif;color:rgb(18,18,18);overflow-wrap:break-word}
+.ap12.ex .apttl{flex:1;min-width:0;margin:-4px;padding:4px;max-height:max(calc(70vh * .35),4.5rem);overflow-y:auto}
+.ap12.ex .aptw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 12px}
+.ap12.ex .aptm{min-width:8rem;flex:1}
+.ap12.ex .apbw{display:flex;min-width:0;max-width:100%;align-items:center;flex-shrink:0}
+.ap12 .apbadges{display:inline-flex;align-items:center;gap:6px}
+.ap12 .apchip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:5.5px;background:hsl(0 0% 4.3%/.05);box-shadow:none;font:500 12px/15px "Anthropic Sans",sans-serif;color:rgb(82,81,78);white-space:nowrap}
+.ap12 .apbadges .apchip:first-child:not(:only-child){display:block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;line-height:22px}
+.ap12.ex .aphr{display:flex;min-height:22px;align-items:center;gap:14px;flex-shrink:0}
+.ap12.ex .apinfo{display:inline-flex;cursor:default;color:rgb(123,121,116);border-radius:2px;transition:color .15s}
+.ap12.ex .apinfo:hover{color:rgb(55,55,52)}
+.ap12.ex .apinfo:focus-visible{outline:none;box-shadow:0 0 0 1px rgb(42,120,214)}
+.ap12.ex .apbd{min-height:0;overflow-y:auto;scrollbar-gutter:stable;margin:-4px -16px;padding:4px 8px 4px 16px}
+.ap12.ex .apcol{display:flex;flex-direction:column;gap:10px}
+.ap12 .why{margin:0;padding:8px 10px;border-radius:6px;border:1px solid rgba(31,31,30,.15);background:rgb(244,244,241);font:400 11.5px/17.25px "Anthropic Sans",sans-serif;color:rgb(55,55,52)}
+.ap12 .why .apb,.ap12 .apwd .apb{font-weight:500;color:rgb(18,18,18)}
+.ap12 .apwd p{margin:0;font:400 11.5px/17.25px "Anthropic Sans",sans-serif;color:rgb(55,55,52)}
+.ap12 .apwd code{font-family:"Anthropic Mono",ui-monospace,Menlo,monospace;word-break:break-all;white-space:pre-wrap}
+.ap12 .codeh{all:unset;display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;text-align:left;font:400 12px/16px "Anthropic Sans",sans-serif;color:rgb(55,55,52);transition:color .15s}
+.ap12 .codeh:hover{color:rgb(18,18,18)}
+.ap12 .codeh .apcv{display:inline-flex;flex-shrink:0;color:rgb(123,121,116)}
+.ap12 .codeh .ai{transform:none!important}
+.ap12 .apcb{margin-top:8px}
+.ap12 .apcn{margin-bottom:6px;font:400 11.5px/17.25px "Anthropic Sans",sans-serif;color:rgb(55,55,52)}
+.ap12pre{margin:0;font:400 13px/1.55 "Anthropic Mono",ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;background:rgb(244,244,241);border-radius:6px;padding:12px;overflow:auto;color:rgb(18,18,18)}
+.ap12cl{isolation:isolate;display:block}
+.ap12cl .code-line{display:block;position:relative;padding-left:calc(var(--digits) + 1.5ch)}
+.ap12cl .code-line::before{content:attr(data-line);position:absolute;z-index:1;inset:0 auto 0 -1rem;box-sizing:border-box;width:calc(1rem + var(--digits) + .75ch);padding-left:1rem;white-space:pre;color:rgb(123,121,116);background:rgb(244,244,241)}
+.ap12cl .code-line::after{content:"";position:absolute;z-index:1;inset:1.55em auto 0 0;top:1lh;width:1.25ch;background:rgb(123,121,116);
+  -webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 17' fill='none' stroke='black'><path d='M1 5v4h6M4.5 6.5 7 9l-2.5 2.5'/></svg>") 0 0/auto 1.55em repeat-y;
+  mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 17' fill='none' stroke='black'><path d='M1 5v4h6M4.5 6.5 7 9l-2.5 2.5'/></svg>") 0 0/auto 1.55em repeat-y;
+  -webkit-mask-size:auto 1lh;mask-size:auto 1lh}
+.ap12cl .aprest{display:block;padding-left:calc(var(--digits) + 1.5ch)}
+.ap12.ex .apft{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;flex-shrink:0}
+.ap12 .apsplit{position:relative;display:inline-flex;max-width:100%}
+.ap12 .apsplit .apal,.ap12 .apsplit .apch{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;min-height:32px;background:rgb(11,11,11);color:#fff;font:500 13px/20px "Anthropic Sans",sans-serif;cursor:pointer;transition:background-color .15s}
+.ap12 .apsplit .apal{gap:6px;border-radius:8px 0 0 8px;padding:0 12px 0 14px}
+.ap12 .apsplit .apal .apv{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:400;opacity:.8}
+.ap12 .apsplit .apch{flex-shrink:0;border-radius:0 8px 8px 0;padding:0 8px}
+.ap12 .apsplit .apal:hover,.ap12 .apsplit .apch:hover{background:rgb(44,44,42)}
+.ap12 .apsplit .apal:disabled,.ap12 .apsplit .apch:disabled{opacity:.5;cursor:default}
+.ap12 .apsplit .apal:focus-visible,.ap12 .apsplit .apch:focus-visible,.ap12 .apdn:focus-visible{outline:2px solid rgb(42,120,214);outline-offset:2px}
+.ap12 .apsplit .apdv{position:relative;width:1px;flex-shrink:0;align-self:stretch;background:rgb(11,11,11);color:#fff}
+.ap12 .apsplit .apdv span{position:absolute;left:0;right:0;top:4px;bottom:4px;background:currentColor;opacity:.25;transition:opacity .15s}
+.ap12 .apsplit .apal:hover+.apdv span,.ap12 .apsplit .apdv:has(+.apch:hover) span,.ap12 .apsplit .apdv:has(+.apch[aria-expanded=true]) span{opacity:0}
+.ap12 .apdn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:80px;padding:0 16px;border-radius:8px;border:.5px solid rgba(31,31,30,.3);font:500 14px/19.6px "Anthropic Sans",sans-serif;color:rgb(18,18,18);cursor:pointer;white-space:nowrap;transition:background-color .15s}
+.ap12 .apdn:hover{background:hsl(0 0% 4.3%/.05)}
+.ap12 .apdn:disabled{opacity:.5;cursor:default}
+.ap12 .apscm{position:absolute;bottom:calc(100% + 6px);left:0;z-index:10;min-width:9rem;padding:6px;background:#fff;border:.5px solid rgba(31,31,30,.3);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.ap12 .apscm button{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:flex-start;gap:8px;border-radius:6px;padding:7px 8px;cursor:pointer;text-align:left;transition:background-color .15s}
+.ap12 .apscm button:hover,.ap12 .apscm button:focus-visible{background:rgb(244,244,241)}
+.ap12 .apscm .apck{margin-top:1px;width:14px;flex-shrink:0;display:inline-flex;color:rgb(24,79,149)}
+.ap12 .apscm .aptx{min-width:0;flex:1}
+.ap12 .apscm .apl{white-space:nowrap;font:500 13px/19.5px "Anthropic Sans",sans-serif;color:rgb(18,18,18)}
+.ap12 .apscm .aph{margin-top:1px;white-space:nowrap;font:400 11px/16.5px "Anthropic Sans",sans-serif;color:rgb(123,121,116)}
+.ap12 .apsub{margin-top:8px;display:flex;align-items:center;gap:6px;font:400 11px/16.5px "Anthropic Sans",sans-serif;color:rgb(123,121,116)}
+.ap12 .apsub button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px;transition:color .15s}
+.ap12 .apsub button:hover{color:rgb(55,55,52)}
+.ap12 .apsub .apx{margin-left:4px;text-decoration:none;border-radius:4px;padding:2px;display:inline-flex}
+.ap12cf{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;background:rgb(0 0 0/.5)}
+.ap12cf [role=alertdialog]{margin:0 16px;display:flex;flex-direction:column;width:100%;max-width:420px;max-height:calc(100dvh - 2rem);box-sizing:border-box;padding:22px;border-radius:10px;border:1px solid rgba(31,31,30,.15);background:rgb(244,244,241);box-shadow:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1)}
+.ap12cf .apsc{margin-bottom:18px;min-height:0;overflow-y:auto;outline:none}
+.ap12cf h3{margin:0 0 8px;font:580 16.5px/1.35 "Anthropic Sans",sans-serif;letter-spacing:-.01em;color:rgb(18,18,18)}
+.ap12cf h3 code,.ap12cf p code{font-family:"Anthropic Mono",ui-monospace,Menlo,monospace}
+.ap12cf p{margin:0;font:400 13px/1.55 "Anthropic Sans",sans-serif;color:rgb(55,55,52);text-wrap:pretty}
+.ap12cf .apbt{display:flex;flex-shrink:0;justify-content:flex-end;gap:10px}
+.ap12cf .apbt button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:8px;font:400 14px/20px "Anthropic Sans",sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s}
+.ap12cf .apbt .apgh{color:rgb(18,18,18)}
+.ap12cf .apbt .apgh:hover{background:hsl(0 0% 4.3%/.05)}
+.ap12cf .apbt .apdg{font-weight:500;color:#fff;background:#d03b3b}
+.ap12cf .apbt .apdg:hover{background:#e34948}
+.ap12cf .apbt button:focus-visible{outline:2px solid rgb(42,120,214);outline-offset:2px}
+.tip12 code{font-family:inherit}
+.tip12 b{font-weight:600}
+[data-mode=dark] .ap12 .apchip{background:rgba(255,255,255,.06);color:hsl(55 9% 74%)}
+[data-mode=dark] .ap12 .why{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:hsl(55 9% 74%)}
+[data-mode=dark] .ap12 .why .apb,[data-mode=dark] .ap12 .apwd .apb{color:hsl(60 14% 97%)}
+[data-mode=dark] .ap12pre{background:rgba(255,255,255,.05);color:hsl(60 14% 97%)}
+[data-mode=dark] .ap12cl .code-line::before{background:hsl(60 3% 15%);color:hsl(48 4% 55%)}
+[data-mode=dark] .ap12 .apsplit .apal,[data-mode=dark] .ap12 .apsplit .apch,[data-mode=dark] .ap12 .apsplit .apdv{background:hsl(60 14% 97%);color:rgb(11,11,11)}
+[data-mode=dark] .ap12 .apdn{color:hsl(60 14% 97%);border-color:rgba(255,255,255,.2)}
+[data-mode=dark] .ap12 .apscm{background:hsl(60 3% 14%);border-color:rgba(255,255,255,.12)}
+[data-mode=dark] .ap12 .apscm .apl{color:hsl(60 14% 97%)}
+[data-mode=dark] .ap12 .apscm button:hover{background:rgba(255,255,255,.06)}
+[data-mode=dark] .ap12cf [role=alertdialog]{background:hsl(60 3% 14%);border-color:rgba(255,255,255,.12)}
+[data-mode=dark] .ap12cf h3,[data-mode=dark] .ap12cf .apbt .apgh{color:hsl(60 14% 97%)}
+[data-mode=dark] .ap12cf p{color:hsl(55 9% 74%)}
+
+.convwrap .dock>.ap12{margin:0 8px 16px}
+.ap12 .apcd .codeh{margin-top:0}
+
+/* 1.5.1: Customize dialog measured against Claude Science's settings dialog (cds) */
+#cz .czbox{width:960px;height:min(720px,90vh);grid-template-columns:208px 1fr}
+#cz .cznav{background:rgb(252,252,251);border-right:1px solid rgba(11,11,11,.1);padding:12px;gap:1px}
+#cz .cznav .czl{font-size:12px;line-height:17px;font-weight:400;color:rgb(137,135,129);padding:12px 8px 0;margin:0 0 11px}
+#cz .cznav .czl:not(:first-child){margin-top:11px}
+#cz .cznav a{height:32px;padding:0 8px;gap:12px;border-radius:8px;font-size:14px;line-height:20px;font-weight:400;color:rgb(82,81,78)}
+#cz .cznav a .ai,#cz .cznav a .icon{width:20px;height:20px;font-size:20px;color:rgb(82,81,78)}
+#cz .cznav a:hover{background:rgba(11,11,11,.05)}
+#cz .cznav a.on{background:rgba(11,11,11,.1);color:rgb(11,11,11);font-weight:500}
+#cz .czh{height:48px;padding:0 12px;gap:8px;border-bottom:1px solid rgba(11,11,11,.1)}
+#cz .czh .ibtn{width:32px;height:32px;border-radius:8px;color:rgb(11,11,11)}
+#cz .czh .ibtn .ai,#cz .czh .ibtn .icon{width:20px;height:20px;font-size:20px}
+#cz .czh .ibtn[disabled]{opacity:.4}
+#cz .czsep{width:1px;height:16px;background:rgba(11,11,11,.1);margin:0 8px}
+#cz .czt{font-size:15px;line-height:20px}
+#cz .czt b{font-weight:500}
+#cz .czbody{padding:16px 16px 30px}
+#cz .czrow1{gap:12px;margin-bottom:22px}
+#cz .czsel{width:200px;height:32px;padding:0 8px;border:0;box-shadow:inset 0 0 0 1px rgba(11,11,11,.1);background:rgba(255,255,255,.5);font-size:14px;line-height:20px}
+#cz .czsel .ai,#cz .czsel .icon{color:rgb(137,135,129);width:16px;height:16px}
+#cz .czsearch{width:260px;height:32px;padding:0 12px;gap:8px;border:0;box-shadow:inset 0 0 0 1px rgba(11,11,11,.1);background:rgba(255,255,255,.5)}
+#cz .czsearch .ai,#cz .czsearch .icon{color:rgb(137,135,129);width:16px;height:16px}
+#cz .czsearch input{font-size:14px;line-height:20px}
+#cz .czsearch input::placeholder{color:rgb(137,135,129)}
+#cz .czsearch kbd{box-sizing:border-box;min-width:18px;height:18px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:12px;color:rgb(109,107,103);border:1px solid rgba(109,107,103,.18);border-radius:3px}
+#cz .czsearch kbd+kbd{margin-left:-6px}
+#cz .czbtn{height:32px;padding:0 12px;gap:6px;border:0;box-shadow:inset 0 0 0 1px rgba(11,11,11,.1);background:rgba(255,255,255,.5);font-size:14px;line-height:20px}
+#cz .czbtn .ai{color:rgb(11,11,11)}
+#cz .czbtn.sm{height:24px;font-size:12.5px}
+#cz .czg summary{column-gap:6px;row-gap:2px;margin-bottom:7px}
+#cz .czg summary b{font-size:15px;line-height:20px;font-weight:580}
+#cz .czg summary>.ai{color:rgb(123,121,116);transition:transform .15s}
+#cz .czg:not([open]) summary>.ai{transform:rotate(-90deg)}
+#cz .czg summary .czgd{font-size:13px;line-height:17px;color:rgb(137,135,129)}
+#cz .czsr{height:39px;font-size:15px;line-height:20px;color:rgb(18,18,18);margin:0 -8px;padding:0 8px;border-radius:8px;gap:10px}
+#cz .cztg{width:36px;height:20px;border-radius:9999px}
+#cz .cztg i{left:2px;top:2px;width:16px;height:16px;box-shadow:0 1px 2px rgba(11,11,11,.06),0 2px 8px rgba(11,11,11,.08)}
+#cz .cztg.on i{left:18px}
+[data-mode=dark] #cz .cznav{background:rgba(255,255,255,.02);border-right-color:rgba(255,255,255,.08)}
+[data-mode=dark] #cz .cznav a,[data-mode=dark] #cz .cznav a .ai{color:var(--v-t2)}
+[data-mode=dark] #cz .cznav a.on{background:rgba(255,255,255,.1);color:var(--v-t0)}
+[data-mode=dark] #cz .czh .ibtn{color:var(--v-t0)}
+[data-mode=dark] #cz .czsel,[data-mode=dark] #cz .czsearch,[data-mode=dark] #cz .czbtn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+[data-mode=dark] #cz .czsr{color:var(--v-t0)}
+#cz #czadd{padding:0 12px 0 8px;gap:4px}
+#cz .czsearch kbd:last-child{margin-right:-7px}
+#cz .czh{box-sizing:border-box}
+#cz .czh .ibtn .ai{position:relative;top:1px}
+/* v1.5.4: About as Claude Science lays it out: name + version, "Last checked", Check for updates, status, Trouble updating? */
+.k12about2{padding:8px 0}
+.k12abrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.k12abrow .t{font:400 14px/20px "Anthropic Sans",sans-serif;color:rgb(11,11,11)}
+.k12abrow .d{margin-top:2px;font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(82,81,78);max-width:none}
+.k12ups{display:block;margin-top:8px;font:400 13px/17px "Anthropic Sans",sans-serif;color:rgb(82,81,78)}
+.k12ups:empty{display:none}
+.k12ups a{color:inherit;text-decoration:underline;text-decoration-color:rgba(82,81,78,.4);text-underline-offset:3px}
+.k12about2 .k12links{padding-top:8px}
+.k12 .k11row.k12ct .tx{gap:2px}.k12 .k11row.k12ct .d{color:rgb(82,81,78);max-width:556px}[data-mode=dark] .k12 .k11row.k12ct .d{color:hsl(55 9% 74%)}
+[data-mode=dark] .k12abrow .t{color:hsl(60 14% 97%)}
+[data-mode=dark] .k12abrow .d,[data-mode=dark] .k12ups,[data-mode=dark] .k12ups a{color:hsl(55 9% 74%)}

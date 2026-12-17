@@ -1,0 +1,11 @@
+# user data and build output — never committed
+/workspace/
+/dist/
+/macapp/build/
+__pycache__/
+*.pyc
+server.log
+*.log
+.DS_Store
+.ui.json
+.disk_usage.json
