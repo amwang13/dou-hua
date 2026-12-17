@@ -82,11 +82,32 @@ function aic(name, px = 16, opt = {}){
   if (CS9.noFont)
     return `<span class="ai aisvg${opt.cls ? " " + opt.cls : ""}" aria-hidden="true" style="font-size:${px}px${opt.color ? ";color:" + opt.color : ""}">${aiSvg(name)}</span>`;
   const st = opt.stroke ?? AI_STROKE[px] ?? 1;
-  return `<span class="ai${opt.cls ? " " + opt.cls : ""}" aria-hidden="true" style="font-size:${px}px;font-weight:${aiWeight(px, st)}${opt.color ? ";color:" + opt.color : ""}">${String.fromCodePoint(cp)}</span>`;
+  return `<span class="ai${opt.cls ? " " + opt.cls : ""}" data-n="${name}" aria-hidden="true" style="font-size:${px}px;font-weight:${aiWeight(px, st)}${opt.color ? ";color:" + opt.color : ""}">${String.fromCodePoint(cp)}</span>`;
 }
 window.aic = aic;
 CS9.fontOK = false;
-document.fonts && document.fonts.load('16px "Anthropicons-Variable"').then(f => { CS9.fontOK = f.length > 0; if (CS9.fontOK) convertIcons(document.body); });
+/* The font is used only if it really draws these icons: another Claude Science version's font may number its icons
+   differently, or fail to load, and then every icon would be an empty box. */
+function aiGlyphsOK(){
+  try {
+    const c = document.createElement("canvas").getContext("2d");
+    return ["Settings", "Scroll", "Memory", "Lock", "Key", "Search"].filter(n => AIC[n] != null).every(n => {
+      // every Anthropicons icon is exactly 1em wide; a missing icon falls back to another font's box or glyph
+      const ch = String.fromCodePoint(AIC[n]);
+      return ["monospace", "serif"].every(fb => { c.font = `100px "Anthropicons-Variable", ${fb}`; return Math.abs(c.measureText(ch).width - 100) < 0.5; });
+    });
+  } catch { return false; }
+}
+function aiToSvg(root){
+  (root || document).querySelectorAll("span.ai[data-n]:not(.aisvg)").forEach(sp => {
+    sp.classList.add("aisvg"); sp.style.fontWeight = ""; sp.innerHTML = aiSvg(sp.dataset.n); });
+}
+CS9.aiToSvg = aiToSvg;
+if (document.fonts && !CS9.noFont)
+  document.fonts.load('16px "Anthropicons-Variable"').then(f => f.length > 0 && aiGlyphsOK(), () => false).then(ok => {
+    CS9.fontOK = ok;
+    if (ok) convertIcons(document.body); else { CS9.noFont = true; aiToSvg(document); }
+  });
 function convertOne(svg){
   if (!CS9.fontOK) return;
   const use = svg.querySelector("use"); if (!use) return;
@@ -111,7 +132,9 @@ function convertIcons(root){
   if (root.matches && root.matches("svg.icon")) return convertOne(root);
   root.querySelectorAll && root.querySelectorAll("svg.icon").forEach(convertOne);
 }
-new MutationObserver(ms => { if (!CS9.fontOK) return; for (const m of ms) for (const n of m.addedNodes) convertIcons(n); })
+new MutationObserver(ms => {
+  if (CS9.noFont){ for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) (n.matches("span.ai[data-n]") ? aiToSvg(n.parentNode) : aiToSvg(n)); return; }
+  if (!CS9.fontOK) return; for (const m of ms) for (const n of m.addedNodes) convertIcons(n); })
   .observe(document.documentElement, {childList: true, subtree: true});
 
 /* ---------------------------------------------------------------- time formats (Claude Science style) */

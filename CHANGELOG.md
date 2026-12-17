@@ -3,6 +3,9 @@
 版本号规则：`主版本.功能版本.修复版本`。修 bug 加最后一位（1.0.0 → 1.0.1），加功能加中间一位（1.0.x → 1.1.0）。
 Version format `major.feature.fix`: bug fixes bump the last number, new features the middle one.
 
+## 1.8.5 — 2026-12-17
+- 修复：电脑上装了 Claude Science，但版本不同（或字体在窗口里没加载成功）时，设置等处的图标仍然是白框。现在会实际试画几个图标，画不出来就自动换成 Dou Hua 自带的图标。
+
 ## 1.8.4 — 2026-12-17
 - 修复：在没有装 Claude Science 的电脑上（比如新的 Mac），设置、侧栏、菜单里的图标都变成白框。原来图标借用的是 Claude Science 自带的图标字体，现在找不到这个字体时，改用 Dou Hua 自己画的一套图标。
 - 修复：电脑上没有 Claude Science 旧记录时，打开应用会跳过首页，直接进新对话。现在一样先显示首页（有豆豆顶金币的那页）。
