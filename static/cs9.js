@@ -22,8 +22,65 @@ function aiWeight(px, stroke){
   const [lo, hi] = master === 16 ? [.8, 1.25] : [1.125, 1.8];
   return Math.round(Math.max(400, Math.min(700, 400 + 300 * (r - lo) / (hi - lo))) * 10) / 10;
 }
+/* Without Claude Science on this computer its icon font isn't there; then icons are drawn as SVG (the app's own set)
+   instead of showing empty boxes. */
+CS9.noFont = !(document.fonts && [...document.fonts].some(f => /Anthropicons/.test(f.family)));
+const AI_SVG = {
+  ArrowCounterClockwise:'<path d="M4 4v5h5"/><path d="M5.5 15a7 7 0 1 0 1.6-7.4L4 9"/>', ArrowRight:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  ArrowSplitRight:'<path d="M4 12h5l4-5h7M9 12l4 5h7M17 4l3 3-3 3M17 14l3 3-3 3"/>', ArrowUpRight:'<path d="M7 17 17 7M8 7h9v9"/>',
+  Artifacts:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  ChatAdd:'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.5 10.5h5"/>', ChatSimple:'<path d="M4 5h16v11H9l-5 4z"/>',
+  CheckCircle:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  Checklist:'<path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/>',
+  Computer:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  Create:'<path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="m15 4 5 5-8 8H7v-5z"/>',
+  DNA:'<path d="M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9M9 6.5h6M9 17.5h6"/>',
+  Database:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  Disconnect:'<path d="m9 15-2 2a3 3 0 0 1-4-4l2-2M15 9l2-2a3 3 0 0 1 4 4l-2 2M4 4l16 16"/>',
+  DotsHorizontal:'<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>',
+  Eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  EyeSlash:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
+  GitDiff:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v4a4 4 0 0 0 4 4h6M18 16v-4a4 4 0 0 0-4-4H8"/>',
+  GitFork:'<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/>',
+  Link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  Logout:'<path d="M9 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4M16 16l4-4-4-4M20 12H9"/>',
+  Note:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/>',
+  Notification:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  Orbit:'<circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/>',
+  Organization:'<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h5a1 1 0 0 1 1 1v11H4M7.5 7h3M7.5 11h3M7.5 15h3"/>',
+  Owl:'<circle cx="9" cy="10" r="2.5"/><circle cx="15" cy="10" r="2.5"/><path d="M5 5l2 2M19 5l-2 2M6 7v7a6 6 0 0 0 12 0V7M11 14l1 1.5 1-1.5"/>',
+  PinFilled:'<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z" fill="currentColor"/><path d="M12 14v7"/>',
+  PinSlash:'<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7M4 4l16 16"/>',
+  Projects:'<path d="M3 9a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M6 4h4l1.5 1.5"/>',
+  Research:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/>',
+  Signpost:'<path d="M12 3v18M5 5h11l3 2.5L16 10H5zM19 12H8l-3 2.5L8 17h11z"/>',
+  SlashShortcutCommand:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m14 7-4 10"/>',
+  Spreadsheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+  Star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  Stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  StopCircle:'<circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>',
+  UserCircle:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/>',
+  Warning:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',
+  Workspace:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',
+  Users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/>',
+  Cloud:'<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>', Lightning:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+  Globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  Key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+  Lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  Upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', Spinner:'<path d="M12 3a9 9 0 1 0 9 9"/>'};
+function aiSvg(name){
+  let inner = AI_SVG[name];
+  if (!inner){ // the app's sprite icons, under the names Claude Science uses for them
+    const ids = Object.keys(SVG2AI).filter(k => SVG2AI[k] === name);
+    const id = ids.find(k => document.getElementById("i-" + k));
+    inner = id ? `<use href="#i-${id}"/>` : '<circle cx="12" cy="12" r="3"/>';
+  }
+  return `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+}
 function aic(name, px = 16, opt = {}){
   const cp = AIC[name]; if (cp == null) return "";
+  if (CS9.noFont)
+    return `<span class="ai aisvg${opt.cls ? " " + opt.cls : ""}" aria-hidden="true" style="font-size:${px}px${opt.color ? ";color:" + opt.color : ""}">${aiSvg(name)}</span>`;
   const st = opt.stroke ?? AI_STROKE[px] ?? 1;
   return `<span class="ai${opt.cls ? " " + opt.cls : ""}" aria-hidden="true" style="font-size:${px}px;font-weight:${aiWeight(px, st)}${opt.color ? ";color:" + opt.color : ""}">${String.fromCodePoint(cp)}</span>`;
 }
@@ -493,7 +550,6 @@ viewProject = function(pid){ return openProject(pid); };
 
 /* ---------------------------------------------------------------- home */
 viewHome = async function(){
-  if (S.noData){ location.hash = "#/new"; return; }
   $("#shell").classList.add("home");
   $("#main").innerHTML = `<div class="body" style="overflow:auto;height:100%"><div class="cs9-home" id="home9"></div></div>`;
   const d = await api("/api/home", {org: S.org, hidden: hiddenOn9() ? 1 : 0}).catch(() => null); if (!d) return;

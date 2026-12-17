@@ -3258,7 +3258,7 @@ function renameLocal(){
 }
 
 const _viewHome0=viewHome;
-viewHome=function(){ if (S.noData){ location.hash="#/new"; return; } return _viewHome0(); };
+viewHome=function(){ return _viewHome0(); };
 // ---- New: a fresh conversation; it becomes a local session on the first message
 viewNew=function(){
   $(".nav a[data-nav=new]")?.classList.add("on");

@@ -898,7 +898,8 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/palette":
                 return self._json(cs.palette(org, q.get("project") or None))
             if path == "/api/home":
-                h = cs.home(org)
+                # no Claude Science records on this computer: the home page still shows this app's own projects
+                h = cs.home(org) if org else {"projects": [], "now": [], "recent": [], "waiting": 0, "running": 0}
                 hidden = q.get("hidden") == "1"
                 h["projects"] = ACCT.apply_project_overlay(h["projects"])
                 lss = F.local_sessions()
