@@ -82,7 +82,9 @@ def start_run(rid, key, proc, title, on_event):
                 for out in on_event(ev):
                     run.push(out)
             proc.wait()
-            if proc.returncode and proc.returncode > 0:
+            if getattr(run, "stopped", False):
+                run.push({"type": "stopped"})     # stopped on purpose (Stop, or a message sent while it worked): not an error
+            elif proc.returncode and proc.returncode > 0:
                 run.push({"type": "error", "text": (proc.stderr.read() or "")[-3000:] or f"exit {proc.returncode}"})
         except Exception as e:
             run.push({"type": "error", "text": f"{type(e).__name__}: {e}"})
@@ -101,6 +103,7 @@ def stop_run(rid):
     r = RUNS.get(rid)
     if not r or r.done:
         return False
+    r.stopped = True
     try:
         if P.IS_WIN:
             P.kill_tree(r.proc.pid)      # Claude Code and the commands it started

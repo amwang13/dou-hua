@@ -2681,7 +2681,8 @@ function csMenu(anchor, items, opt={}){
     const right = it.toggle!=null ? `<span class="sw ${it.toggle?"on":""}"></span>`
       : it.kids ? `<span class="r">${it.r?`<span class="v">${esc(it.r)}</span>`:""}${icon("chev")}</span>`
       : ("check" in it) ? `<span class="chk">${it.check?icon("check"):""}</span>`
-      : it.r!=null ? `<span class="r"><span class="v">${esc(it.r)}</span></span>` : "";
+      : it.r!=null ? `<span class="r"><span class="v">${esc(it.r)}</span></span>`
+      : it.kbd ? `<span class="r kb">${it.kbd.map(k=>`<kbd>${esc(k)}</kbd>`).join("")}</span>` : "";
     const label = it.sub ? `<span class="two"><span>${esc(it.t)}</span><small>${esc(it.sub)}</small></span>`
       : `<span class="lbl2">${esc(it.t)}${it.badge?`<span class="badge">${esc(it.badge)}</span>`:""}${it.info?`<span class="infoi" title="${esc(it.info)}">${window.aic?aic("Info",12):"ⓘ"}</span>`:""}</span>`;
     return `<div class="mi ${it.dis?"dis":""} ${it.danger?"danger":""}" data-i="${i}" ${it.tip?`title="${esc(it.tip)}"`:""}>${it.aic&&window.aic?aic(it.aic,16):it.icon?icon(it.icon):""}${label}${right}</div>`;
@@ -2757,17 +2758,21 @@ function syncComposer(){
   const busy=!!S.srun, has=!!$("#sprompt").value.trim()||S.atts?.length;
   /* as Claude Science: Stop while Claude works, the microphone always, and Send ↑ | ⌄ once there is something to send */
   $("#sstop").hidden=!busy; $("#smic").hidden=false;
-  $("#sendgrp").hidden=!has; $("#ssend").disabled=busy; $("#ssendm").disabled=busy;
-  $("#sendgrp").classList.toggle("dis",busy);
+  /* Send stays available while Claude works (as in Claude Code): send now, queue for later, or fork */
+  $("#sendgrp").hidden=!has; $("#ssend").disabled=false; $("#ssendm").disabled=false;
+  $("#sendgrp").classList.remove("dis"); $("#sendgrp").classList.toggle("busy",busy);
 }
 // Send ⌄ (Claude Science's "More send options"): Plan first, and Continue as a new session
 function sendMenu(btn){
-  const ta=$("#sprompt"); if(!ta || !ta.value.trim() || S.srun) return;
-  const can=!!S.root;   // a new session continues from a session that has messages
+  const ta=$("#sprompt"); if(!ta || !ta.value.trim()) return;
+  if (CSM.some(x=>x.classList.contains("sendm"))) return;
+  const can=!!S.root, busy=!!S.srun;   // a fork continues from a session that has messages
   btn.setAttribute("aria-expanded","true");
   const m=csMenu(btn,[
-    {t:"Plan first",aic:"Checklist",icon:"list",fn:()=>{ S.nextExtra=Object.assign({},S.nextExtra||{},{plan_first:true}); sessionSend(); }},
-    {t:"Continue as a new session",aic:"ArrowSplitRight",icon:"right",dis:!can,tip:can?"":"Send a message first. A new session continues from this one.",fn:()=>{ if(can) continueAsNew(); }}
+    {t:"Send",kbd:["↩"],tip:busy?"Claude stops the current step and reads this now; nothing done so far is lost":"",fn:()=>sendNow()},
+    {t:"Queue for later",kbd:["⌘","↩"],tip:"Sent by itself as soon as Claude finishes the current reply",fn:()=>queueSend()},
+    ...(busy?[]:[{t:"Plan first",fn:()=>{ S.nextExtra=Object.assign({},S.nextExtra||{},{plan_first:true}); sessionSend(); }}]),
+    {t:"Fork with this prompt",kbd:["⌥","⌘","↩"],dis:!can,tip:can?"Start a new session that continues from this one, with this prompt":"Send a message first. A new session continues from this one.",fn:()=>{ if(can) continueAsNew(); }}
   ],{align:"right",cls:"sendm"});
   const reset=()=>{ if(!document.body.contains(m)){ btn.setAttribute("aria-expanded","false"); clearInterval(t); } }; const t=setInterval(reset,200);
 }
@@ -2933,10 +2938,19 @@ function bindComposer(){
   ta.onkeydown=e=>{
     if (MEN){ if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); MEN.sel=(MEN.sel+(e.key==="ArrowDown"?1:-1)+MEN.items.length)%MEN.items.length; MEN.el.querySelectorAll(".it").forEach((x,i)=>x.classList.toggle("on",i===MEN.sel)); return; }
       if (e.key==="Enter"||e.key==="Tab"){ e.preventDefault(); pickMention(MEN.sel); return; } if (e.key==="Escape"){ closeMention(); return; } }
-    if (e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); if(!S.srun) sessionSend(); }
+    if (e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault();
+      if (e.altKey && (e.metaKey||e.ctrlKey)){ if(S.root) continueAsNew(); }
+      else if (e.metaKey||e.ctrlKey) queueSend();
+      else sendNow(); }
   };
   ta.onblur=()=>setTimeout(closeMention,150);
-  $("#ssend").onclick=()=>{ if(!S.srun) sessionSend(); };
+  $("#ssend").onclick=()=>sendNow();
+  { // hovering the send button also offers the other ways to send
+    const g=$("#sendgrp"); let ht=0;
+    g.onmouseenter=()=>{ clearTimeout(ht); ht=setTimeout(()=>{ if(!g.hidden && g.matches(":hover")) sendMenu($("#ssendm")); },450); };
+    g.onmouseleave=()=>clearTimeout(ht);
+  }
+  drawQueue(); setTimeout(()=>{ if(!S.srun) flushQueue(); },1500);
   $("#sstop").onclick=()=>{ if(S.srun) sessionSend(); };
   $("#ssendm").onclick=e=>sendMenu(e.currentTarget);
   $("#tobottom").onclick=()=>{ const b=$("#body"); b.scrollTo({top:b.scrollHeight,behavior:"smooth"}); };
@@ -3317,12 +3331,55 @@ async function consumeRun(starter, opt={}){
         if (S.thread){ const k="csv.usage."+S.thread; const prev=JSON.parse(localStorage.getItem(k)||"{}"); localStorage.setItem(k,JSON.stringify(Object.assign({},ev.usage||{},{cost:(prev.cost||0)+(ev.total_cost_usd||0)}))); }
         addFooter(out); }
       else if (ev.type==="error") out.insertAdjacentHTML("beforeend",`<div class="cmsg error">${esc(ev.text)}</div>`);
+      else if (ev.type==="stopped"){ closeGroup(); out.insertAdjacentHTML("beforeend",`<div class="cmsg muted small">Stopped</div>`); }
       if (stick) toBottom();
     }, ctl.signal);
   }catch(e){ if (e.name!=="AbortError" && mine()) out.insertAdjacentHTML("beforeend",`<div class="cmsg error">${esc(String(e.message).replace(/^\{"error":\s*"(.*)"\}$/,"$1"))}</div>`); }
   wait.remove(); closeGroup();
   if (S.root===key){ S.srun=null; syncComposer(); }
-  markRunning();
+  markRunning(); setTimeout(flushQueue,0);
+}
+/* ---- sending while Claude works: Send stops the current step and sends at once (the conversation carries on with
+   everything done so far); Queue for later sends when the reply ends. Waiting messages show above the box. */
+S.sendq=S.sendq||[];
+function takeComposer(){
+  const ta=$("#sprompt"); if(!ta) return null; const text=ta.value.trim(); if(!text) return null;
+  const p={key:S.root,text,atts:(S.atts||[]).slice(),refs:(S.refs||[]).filter(r=>text.includes(r.ins))};
+  ta.value=""; ta.style.height="auto"; $("#satts").innerHTML=""; S.atts=[]; S.refs=[]; closeMention(); syncComposer(); return p;
+}
+function sendNow(){
+  if (!S.srun){ sessionSend(); return; }
+  const p=takeComposer(); if(!p) return; p.now=true; S.sendq.unshift(p); drawQueue();
+  if (S.srun.rid) apost("/api/stop",{rid:S.srun.rid}).catch(()=>{}); else S.srun.ctl?.abort();
+}
+function queueSend(){
+  if (!S.srun){ sessionSend(); return; }
+  const p=takeComposer(); if(!p) return; S.sendq.push(p); drawQueue();
+}
+async function flushQueue(){
+  if (S.srun || !S.root || S.flushing) return;
+  const key=S.root; if(!S.sendq.some(p=>p.key===key)) return;
+  S.flushing=true;
+  try { // wait until the stopped or finished run has fully ended on this computer
+    for (let n=0;n<60;n++){ const a=await api("/api/active",{key}).catch(()=>({})); if(!a || !a.rid) break; await new Promise(r=>setTimeout(r,250)); }
+  } finally { S.flushing=false; }
+  if (S.srun || S.root!==key) return;
+  const i=S.sendq.findIndex(p=>p.key===key); if(i<0) return;
+  const ta=$("#sprompt"); if(!ta) return;
+  const p=S.sendq.splice(i,1)[0]; drawQueue();
+  const keep={v:ta.value,atts:S.atts||[],refs:S.refs||[],chips:$("#satts").innerHTML};
+  ta.value=p.text; S.atts=p.atts; S.refs=p.refs;
+  sessionSend();
+  ta.value=keep.v; S.atts=keep.atts; S.refs=keep.refs; $("#satts").innerHTML=keep.chips; syncComposer();
+}
+function drawQueue(){
+  const c=document.querySelector(".dock .composer"); if(!c) return;
+  let q=c.querySelector(".sendq"); const mine=S.sendq.filter(p=>p.key===S.root);
+  if (!mine.length){ q&&q.remove(); return; }
+  if (!q){ q=document.createElement("div"); q.className="sendq"; c.prepend(q); }
+  q.innerHTML=mine.map(p=>`<div class="it"><span class="k">${p.now?"Sending next":"Queued"}</span><span class="t">${esc(p.text)}</span><button class="x" title="Remove" data-i="${S.sendq.indexOf(p)}">${icon("x")}</button></div>`).join("");
+  q.querySelectorAll(".x").forEach(b=>b.onclick=()=>{ const p=S.sendq[+b.dataset.i]; S.sendq.splice(+b.dataset.i,1);
+    const ta=$("#sprompt"); if(p && ta && !ta.value.trim()){ ta.value=p.text; ta.dispatchEvent(new Event("input")); } drawQueue(); });
 }
 async function reattach(key){
   const a=await api("/api/active",{key}).catch(()=>({})); if(!a.rid || S.srun || S.root!==key) return;
