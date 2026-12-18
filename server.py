@@ -431,7 +431,11 @@ def cc_lines(sid):
         return []
     p = os.path.join(CC_PROJECT, sid + ".jsonl")
     if not os.path.isfile(p):
-        return []
+        # the workspace folder moved (another version, another place): the session id is unique, find it anywhere
+        hits = glob.glob(os.path.join(os.path.dirname(CC_PROJECT), "*", sid + ".jsonl"))
+        if not hits:
+            return []
+        p = max(hits, key=os.path.getmtime)
     out = []
     with open(p) as f:
         for line in f:
@@ -910,6 +914,21 @@ class H(BaseHTTPRequestHandler):
                                           "pinned_at": lp.get("pinned_at"), "archived_at": lp.get("archived_at"),
                                           "deleted_at": lp.get("deleted_at") or (lp.get("updated_at") if lp.get("deleted") else None),
                                           "last_active": max([x.get("updated_at") or 0 for x in mine] + [lp.get("updated_at") or 0])})
+                # this app's own sessions (started here, with or without Claude Science on the computer) are on the
+                # home page too: running ones in "now", the others among recent sessions
+                pnames = {p["id"]: p.get("name") for p in h["projects"]}
+                for x in cs.apply_overlay(cs.default_org(), lss):
+                    if x.get("hidden"):
+                        continue
+                    it = {"id": x["id"], "name": x.get("name") or "Untitled", "project_id": x.get("project_id") or "",
+                          "project_name": pnames.get(x.get("project_id")) or "No project",
+                          "status": "completed", "status_line": "", "updated_at": x.get("updated_at") or 0,
+                          "completed_at": x.get("updated_at") or 0, "local": True}
+                    if F.active_run(x["id"]):
+                        it.update(status="processing", kind="running"); h["now"].append(it); h["running"] = h.get("running", 0) + 1
+                    else:
+                        it["finished_at"] = it["updated_at"]; h["recent"].append(it)
+                h["recent"] = sorted(h["recent"], key=lambda x: -(x.get("finished_at") or 0))[:10]
                 # projects you deleted in this app are left out (with their sessions) unless hidden ones are shown
                 dels = ACCT.deleted_project_ids()
                 if not hidden and dels:
@@ -2061,6 +2080,17 @@ class H(BaseHTTPRequestHandler):
             if r.get("mode") != "r":
                 cmd += ["--add-dir", r["path"]]
         if resume:
+            # a session made when the workspace was elsewhere: Claude Code resumes only from this folder's records,
+            # so put a copy of its transcript here (the original stays where it is)
+            here = os.path.join(CC_PROJECT, resume + ".jsonl")
+            if re.fullmatch(r"[0-9a-f-]{36}", resume) and not os.path.isfile(here):
+                hits = glob.glob(os.path.join(os.path.dirname(CC_PROJECT), "*", resume + ".jsonl"))
+                if hits:
+                    try:
+                        os.makedirs(CC_PROJECT, exist_ok=True)
+                        shutil.copy2(max(hits, key=os.path.getmtime), here)
+                    except OSError:
+                        pass
             cmd += ["--resume", resume]
         if body.get("model"):
             cmd += ["--model", body["model"]]

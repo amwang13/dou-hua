@@ -3,6 +3,10 @@
 版本号规则：`主版本.功能版本.修复版本`。修 bug 加最后一位（1.0.0 → 1.0.1），加功能加中间一位（1.0.x → 1.1.0）。
 Version format `major.feature.fix`: bug fixes bump the last number, new features the middle one.
 
+## 1.8.7 — 2026-12-17
+- 首页的 Recent sessions 现在也列出在 Dou Hua 里做的对话。之前没装 Claude Science 的电脑上，首页显示 “No projects / No finished sessions yet”，好像记录丢了（其实都还在）。
+- 工作文件夹换过位置（比如旧版本用的是别的文件夹）时，旧对话的历史也能找到并接着聊。
+
 ## 1.8.6 — 2026-12-17
 - Claude 工作时也能发消息了（和 Claude Code 一样），发送键不再变灰，箭头样式不变：
   - 回车 / 点箭头 = Send：停下当前这一步，马上发出新消息；之前做的都保留，Claude 接着往下做。
