@@ -380,7 +380,7 @@ if (typeof consumeRun === "function"){
     await _consume(wrapped, opt);
     notifyDone(key, name, {failed});
     if (flagged && (typeof UISET === "object" ? UISET.flag_switch : true) !== false && S.root === key && S.lastPrompt && !S.retrying){
-      const fb = model === "claude-sonnet-5-5" ? "claude-opus-5-5" : "claude-sonnet-5-5";
+      const fb = /^claude-sonnet-/.test(model || "") ? (typeof LATEST === "object" ? LATEST.opus : "claude-opus-5-6") : "claude-sonnet-5-6";
       inappNote(`A safety filter paused the answer — retrying on ${mname(fb)}`, "");
       S.retrying = true; S.modelOverride = fb;
       try { const ta = $("#sprompt"); if (ta){ ta.value = S.lastPrompt; await sessionSend(); } } finally { S.modelOverride = null; S.retrying = false; }

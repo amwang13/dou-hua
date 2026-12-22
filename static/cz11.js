@@ -113,7 +113,7 @@ function applyFont(){ const f = localStorage.getItem("csv.font") || "sans"; docu
 applyFont();
 CZ_RENDER.general = async body => {
   const [acct, orgs] = await Promise.all([api("/api/account").catch(() => ({})), api("/api/orgs").catch(() => [])]);
-  const mdl = (typeof UISET === "object" && UISET.default_model) || "claude-opus-5-5";
+  const mdl = (typeof UISET === "object" && UISET.default_model) || (typeof LATEST === "object" ? LATEST.opus : "claude-opus-5-6");
   const mname = id => ((typeof MODELS !== "undefined" ? MODELS : []).find(m => m[0] === id) || [id, id])[1];
   const mode = document.documentElement.dataset.mode === "dark" ? "dark" : "light", font = localStorage.getItem("csv.font") || "sans";
   const cur = orgs.find(o => o.id === S.org) || orgs[0] || {};

@@ -190,26 +190,42 @@ function applyLayout(){
   const inner = (sh.classList.contains("noside") ? W : (W - 1) * (100 - L.side) / 100) - 8;
   const rw = sh.classList.contains("norail") ? 0 : (inner - 1) * L.right / 100 + 1 + 8;
   sh.style.setProperty("--sw", sw + "px"); sh.style.setProperty("--rw", rw + "px");
+  CS9.placeGrips && requestAnimationFrame(CS9.placeGrips);
 }
 window.addEventListener("resize", applyLayout);
 new MutationObserver(applyLayout).observe($("#shell"), {attributes: true, attributeFilter: ["class"]});
 function saveLayout(){ localStorage.setItem("csv.layout9", JSON.stringify(CS9.layout)); }
+/* drag handles: thin overlays sitting exactly on the gap at each panel's visible edge (outside the panels, so
+   nothing clips them); hover shows a line, drag resizes, double-click goes back to the default width */
 (function bindResizers(){
-  const old = $("#railresize"); const rh = old.cloneNode(true); old.replaceWith(rh); rh.title = "";
-  rh.addEventListener("mousedown", e => {
-    e.preventDefault(); const sh = $("#shell"); const W = window.innerWidth;
-    const sw = parseFloat(sh.style.getPropertyValue("--sw")) || 0; const inner = W - sw - 8 - 1;
-    const mv = ev => { const rw = Math.max(inner * .3, Math.min(inner * .75, W - 8 - ev.clientX)); CS9.layout.right = rw / inner * 100; applyLayout(); };
-    const up = () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); document.body.style.cursor = ""; saveLayout(); };
-    document.body.style.cursor = "col-resize"; document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
+  const old = $("#railresize"); if (old) old.remove();
+  const mk = cls => { const h = document.createElement("div"); h.className = "cs9-grip " + cls; document.body.appendChild(h); return h; };
+  const gs = mk("side"), gr = mk("rail");
+  const place = () => {
+    const sh = $("#shell"), side = $(".sidebar"), card = $("#railinfo");
+    const home = !sh || sh.classList.contains("home");
+    const sr = side && !home && !sh.classList.contains("noside") ? side.getBoundingClientRect() : null;
+    const rr = card && !home && !sh.classList.contains("norail") ? card.getBoundingClientRect() : null;
+    if (sr && sr.width > 20){ Object.assign(gs.style, {display: "block", left: (sr.right - 4) + "px", top: sr.top + "px", height: sr.height + "px"}); } else gs.style.display = "none";
+    const tr = $("#rail") && $("#rail").getBoundingClientRect();
+    if (rr && rr.width > 20){ Object.assign(gr.style, {display: "block", left: (rr.left - 6) + "px", top: (tr ? tr.top : rr.top) + "px", height: ((tr ? tr.bottom : rr.bottom) - (tr ? tr.top : rr.top)) + "px"}); } else gr.style.display = "none";
+  };
+  CS9.placeGrips = place;
+  const drag = (h, move) => h.addEventListener("mousedown", e => {
+    e.preventDefault(); h.classList.add("on");
+    const mv = ev => { move(ev); applyLayout(); place(); };
+    const up = () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); document.body.style.cursor = ""; document.body.style.userSelect = ""; h.classList.remove("on"); saveLayout(); };
+    document.body.style.cursor = "col-resize"; document.body.style.userSelect = "none"; document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
   });
-  const sh = document.createElement("div"); sh.className = "cs9-sideresize"; $(".sidebar").appendChild(sh);
-  sh.addEventListener("mousedown", e => {
-    e.preventDefault(); const W = window.innerWidth;
-    const mv = ev => { CS9.layout.side = Math.max(10, Math.min(20, ev.clientX / W * 100)); applyLayout(); };
-    const up = () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); document.body.style.cursor = ""; saveLayout(); };
-    document.body.style.cursor = "col-resize"; document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
-  });
+  drag(gs, ev => { const W = window.innerWidth; CS9.layout.side = Math.max(12, Math.min(40, ev.clientX / W * 100)); });
+  drag(gr, ev => { const sh = $("#shell"), W = window.innerWidth; const sw = parseFloat(sh.style.getPropertyValue("--sw")) || 0; const inner = W - sw - 8 - 1;
+    const rw = Math.max(inner * .2, Math.min(inner * .75, W - 8 - ev.clientX)); CS9.layout.right = rw / inner * 100; });
+  gs.addEventListener("dblclick", () => { CS9.layout.side = 20; applyLayout(); place(); saveLayout(); });
+  gr.addEventListener("dblclick", () => { CS9.layout.right = 30; applyLayout(); place(); saveLayout(); });
+  window.addEventListener("resize", place);
+  const ro = new ResizeObserver(place); ["#shell", ".sidebar", "#rail", "#railinfo"].forEach(q => { const el = $(q); if (el) ro.observe(el); });
+  new MutationObserver(place).observe($("#shell"), {attributes: true, attributeFilter: ["class"]});
+  setInterval(place, 1000);
 })();
 applyLayout();
 
@@ -483,7 +499,10 @@ function sideGroups(list){
 function sideRow(s){
   const need = s.status === "awaiting_user_response" || s.status === "awaiting_plan_approval";
   const run = s.status === "processing" || s.ccrun;
-  const ind = run ? `<span class="st run"><span class="cs9-dots"><i></i><i></i><i></i></span></span>` : `<span class="st ${need ? "need" : s.status === "failed" ? "fail" : ""}"></span>`;
+  // status mark: spinning while Claude works; a solid dot once it stopped (blue = finished since you last looked)
+  const fresh = !run && !need && CS9.unread.has(s.id) && s.id !== S.root;
+  const tip = run ? "Running" : need ? "Needs you" : s.status === "failed" ? "Stopped with an error" : fresh ? "Finished — not opened yet" : "Stopped";
+  const ind = run ? `<span class="st run" title="${tip}"><span class="spin9"></span></span>` : `<span class="st dot ${need ? "need" : s.status === "failed" ? "fail" : fresh ? "new" : ""}" title="${tip}"></span>`;
   return `<a class="sitem ${s.id === S.root ? "on" : ""} ${s.is_hidden ? "hid" : ""} ${s.local ? "loc" : ""}" data-id="${esc(s.id)}">${ind}<span class="nm${need ? " need" : ""}">${esc(s.name || (s.task_summary || "").slice(0, 50) || "Untitled")}</span>${need ? `<span class="sr-only">— needs your input</span>` : run ? `<span class="sr-only">— working</span>` : ""}` +
     `<button class="cs9-rowmenu" data-rowmenu="${esc(s.id)}" aria-label="Session actions">${aic("DotsVertical", 16)}</button></a>`;
 }
@@ -516,8 +535,25 @@ loadSessions = async function(reset){
   for (const [label, l] of sideGroups(all)) h += `<div class="sgroup">${label}</div>` + l.map(sideRow).join("");
   if (!all.length) h += `<div class="sgroup">No sessions yet</div>`;
   $("#slist").innerHTML = h;
-  clearTimeout(CS9.sideT); if (running.length) CS9.sideT = setTimeout(() => loadSessions(false), 5000);
+  CS9.runKeys = runKeys;
 };
+// keep the marks live: every 3 s ask which conversations are running; redraw the list when that changes,
+// and remember the ones that finished while you were elsewhere (blue dot until you open them)
+CS9.unread = new Set(JSON.parse(localStorage.getItem("csv.unread") || "[]"));
+CS9.saveUnread = () => localStorage.setItem("csv.unread", JSON.stringify([...CS9.unread].slice(-200)));
+CS9.runWatch = setInterval(async () => {
+  if (document.hidden && !CS9.runKeys?.size) return;
+  const r = await api("/api/running").catch(() => null); if (!r) return;
+  const now = new Set(r.map(x => x.key)), before = CS9.runKeys || new Set();
+  let changed = now.size !== before.size || [...now].some(k => !before.has(k));
+  for (const k of before) if (!now.has(k) && k !== S.root){ CS9.unread.add(k); changed = true; }
+  if (changed){ CS9.saveUnread(); CS9.runKeys = now; loadSessions(false); }
+}, 3000);
+window.addEventListener("hashchange", () => {
+  const m = location.hash.match(/^#\/s\/([^/?]+)/);
+  if (m && CS9.unread.delete(decodeURIComponent(m[1]))){ CS9.saveUnread();
+    document.querySelectorAll(`#slist .sitem[data-id="${CSS.escape(decodeURIComponent(m[1]))}"] .st.new`).forEach(e => e.classList.remove("new")); }
+});
 $("#slist").onclick = e => {
   const rm = e.target.closest("[data-rowmenu]"); if (rm){ e.preventDefault(); e.stopPropagation(); return rowMenu(rm, rm.dataset.rowmenu); }
   const nv = e.target.closest("[data-nav9]");
@@ -632,7 +668,7 @@ function projRow(p){
     <button class="pact" data-pact="${esc(p.id)}" aria-label="Project actions">${aic("DotsHorizontal", 20)}</button></div>`;
 }
 function recentRow(s){
-  return `<button class="cs9-rrow" data-sess="${esc(s.id)}"><span class="ring ${s.status === "failed" ? "fail" : ""}"></span><span class="tx"><div class="t">${esc(s.name)}</div><div class="p">${esc(s.project_name)}</div></span>
+  return `<button class="cs9-rrow" data-sess="${esc(s.id)}"><span class="ring ${s.status === "failed" ? "fail" : ""}" title="${s.status === "failed" ? "Stopped with an error" : "Stopped"}"></span><span class="tx"><div class="t">${esc(s.name)}</div><div class="p">${esc(s.project_name)}</div></span>
     <span class="age" title="${esc(csAgoLong(s.finished_at))}">${csAge(s.finished_at)}</span></button>`;
 }
 function projActions(btn, pid){

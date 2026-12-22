@@ -1143,3 +1143,20 @@ html[data-mode="dark"] .csm .mi:hover,html[data-mode="dark"] .csm .mi.hov,html[d
 .composer .sendq .x{flex:none;border:0;background:none;padding:2px;border-radius:5px;color:var(--cs-t3,#6b6a66);cursor:pointer;display:inline-flex}
 .composer .sendq .x:hover{background:hsl(0 0% 50% / .14)}
 .composer .sendq .x .icon{width:13px;height:13px}
+
+/* 1.9.0: clear status marks — spinner while running, solid dot when stopped */
+.sidebar .sitem .st.dot::before,.cs9-ring.dot::before{border:0;background:rgb(176,174,168);width:7px;height:7px}
+.sidebar .sitem .st.dot.need::before{background:var(--cs-accent)}
+.sidebar .sitem .st.dot.fail::before{background:rgb(196,64,64)}
+.sidebar .sitem .st.dot.new::before{background:rgb(52,150,90)}
+.spin9{width:11px;height:11px;box-sizing:border-box;border-radius:50%;border:1.6px solid rgba(123,121,116,.25);border-top-color:var(--cs-accent,rgb(42,120,214));animation:spin9 .8s linear infinite}
+@keyframes spin9{to{transform:rotate(360deg)}}
+.cs9-rrow .ring{border:0!important;background:rgb(176,174,168)}
+.cs9-rrow .ring.fail{background:rgb(196,64,64)}
+[data-mode=dark] .sidebar .sitem .st.dot::before,[data-mode=dark] .cs9-rrow .ring{background:rgb(110,108,104)}
+
+/* 1.9.1: panel drag handles on the panels' real edges */
+.cs9-sideresize,.rail .rail-resize{display:none!important}
+.cs9-grip{position:fixed;width:8px;cursor:col-resize;z-index:60;display:none}
+.cs9-grip::after{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:2px;border-radius:2px;background:transparent;transition:background .12s}
+.cs9-grip:hover::after,.cs9-grip.on::after{background:transparent}

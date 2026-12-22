@@ -2713,8 +2713,20 @@ function csMenu(anchor, items, opt={}){
 }
 
 // ---- models / effort / run settings
-const MODELS=[["claude-fable-5-2","Fable 5.2","For your toughest challenges"],["claude-opus-5-5","Opus 5.5","For complex work and everyday tasks"],["claude-sonnet-5-5","Sonnet 5.5","Most efficient for simpler tasks"],["claude-haiku-5-5","Haiku 5.5","Fastest for quick answers"]];
-const MORE_MODELS=[["claude-fable-5-1","Fable 5.1"],["claude-fable-5","Fable 5"],["claude-opus-5","Opus 5"],["claude-opus-4-8","Opus 4.8"],["claude-opus-4-7","Opus 4.7"],["claude-opus-4-6","Opus 4.6"],["claude-sonnet-5","Sonnet 5"],["claude-sonnet-4-6","Sonnet 4.6"],["claude-haiku-4-5","Haiku 4.5"]];
+const MODELS=[["claude-fable-5-2","Fable 5.2","For your toughest challenges"],["claude-opus-5-6","Opus 5.6","For complex work and everyday tasks"],["claude-sonnet-5-6","Sonnet 5.6","Most efficient for simpler tasks"],["claude-haiku-5-5","Haiku 5.5","Fastest for quick answers"]];
+const MORE_MODELS=[["claude-opus-5-5","Opus 5.5"],["claude-sonnet-5-5","Sonnet 5.5"],["claude-fable-5-1","Fable 5.1"],["claude-fable-5","Fable 5"],["claude-opus-5","Opus 5"],["claude-opus-4-8","Opus 4.8"],["claude-opus-4-7","Opus 4.7"],["claude-opus-4-6","Opus 4.6"],["claude-sonnet-5","Sonnet 5"],["claude-sonnet-4-6","Sonnet 4.6"],["claude-haiku-4-5","Haiku 4.5"]];
+const LATEST={opus:"claude-opus-5-6"};
+// newer models of each family that the installed Claude Code already knows take the family's place in the menu
+(async()=>{ try{
+  const ids=await api("/api/models"); const ver=id=>{ const m=String(id).match(/^claude-(\w+)-(\d+)(?:-(\d+))?$/); return m?[m[1],+m[2],+(m[3]||0)]:null; };
+  const gt=(a,b)=>a[1]!==b[1]?a[1]>b[1]:a[2]>b[2];
+  for (let i=0;i<MODELS.length;i++){ const cur=ver(MODELS[i][0]); if(!cur) continue;
+    let best=null; for (const id of ids){ const v=ver(id); if(v&&v[0]===cur[0]&&gt(v,best||cur)) best=v; }
+    if (!best) continue;
+    const id=`claude-${best[0]}-${best[1]}-${best[2]}`, nm=best[0][0].toUpperCase()+best[0].slice(1)+" "+best[1]+"."+best[2];
+    MORE_MODELS.unshift([MODELS[i][0],MODELS[i][1]]); MODELS[i]=[id,nm,MODELS[i][2]];
+    if (best[0]==="opus") LATEST.opus=id;
+  } }catch(e){} })();
 const EFFORTS=[["low","Low"],["medium","Medium"],["high","High","Recommended"],["xhigh","Extra"],["max","Max"]];
 function modelName(id){ const m=MODELS.concat(MORE_MODELS).find(x=>x[0]===id); if(m) return m[1];
   const p=String(id||"").replace(/^claude-/,"").replace(/-\d{8}$/,"").split("-"); if(!p[0]) return "Default";
@@ -2722,7 +2734,7 @@ function modelName(id){ const m=MODELS.concat(MORE_MODELS).find(x=>x[0]===id); i
 function effortName(e){ return (EFFORTS.find(x=>x[0]===e)||[0,""])[1]; }
 const RS=Object.assign({auto:localStorage.getItem("csv.bash")==="1",delegation:true,autoReview:false,reviewer:"",memory:true,specialist:"",compute:true},JSON.parse(localStorage.getItem("csv.rs")||"{}"));
 function saveRS(){ localStorage.setItem("csv.rs",JSON.stringify(RS)); localStorage.setItem("csv.bash",RS.auto?"1":"0"); }
-function sessModel(){ return localStorage.getItem("csv.model."+S.root) || S.meta?.model || "claude-opus-5-5"; }
+function sessModel(){ return localStorage.getItem("csv.model."+S.root) || S.meta?.model || LATEST.opus; }
 function sessEffort(){ return localStorage.getItem("csv.effort."+S.root) || S.meta?.effort || "high"; }
 let SPECIALISTS=null, SKILLS=null;
 async function loadSpecialists(){ if(!SPECIALISTS) SPECIALISTS=await api("/api/specialists",{org:S.org}).catch(()=>[]); return SPECIALISTS; }
@@ -3624,7 +3636,7 @@ async function loadHosts(force){ if(!HOSTS||force) HOSTS=await api("/api/provide
 loadHosts();
 function saveUI(p){ Object.assign(UISET,p); apost("/api/ui",p).catch(()=>{}); }
 // model follows the session; effort is one global default (as in Claude Science)
-sessModel=function(){ return localStorage.getItem("csv.model."+S.root) || (!S.meta?.local && (S.meta?.last_control?.model || S.meta?.model)) || UISET.default_model || "claude-opus-5-5"; };
+sessModel=function(){ return localStorage.getItem("csv.model."+S.root) || (!S.meta?.local && (S.meta?.last_control?.model || S.meta?.model)) || UISET.default_model || LATEST.opus; };
 // As Claude Science: a session that has history shows the effort its last message was sent with;
 // otherwise the effort last chosen for this model, then the default effort.
 sessEffort=function(){

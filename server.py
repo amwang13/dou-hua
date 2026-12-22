@@ -62,6 +62,50 @@ def _find_claude():
 
 
 CLAUDE = _find_claude()
+
+
+_MODELS_CACHE = {}
+def claude_models():
+    """Model ids the installed Claude Code knows (read from its program file, cached by path and date),
+    so a newer model shows up in the menu as soon as Claude Code is updated."""
+    exe = CLAUDE if CLAUDE and os.path.exists(CLAUDE) else _find_claude()
+    if not exe:
+        return []
+    try:
+        real = os.path.realpath(exe); st = os.stat(real)
+    except OSError:
+        return []
+    key = f"{real}|{st.st_size}|{int(st.st_mtime)}"
+    if key in _MODELS_CACHE:
+        return _MODELS_CACHE[key]
+    cache = os.path.join(WS, ".models_cache.json")
+    try:
+        c = json.load(open(cache))
+        if c.get("key") == key:
+            _MODELS_CACHE[key] = c["ids"]; return c["ids"]
+    except Exception:
+        pass
+    pat = re.compile(rb"claude-(fable|opus|sonnet|haiku)-(\d)-(\d{1,2})(?!\d)")
+    found = set(); tail = b""
+    try:
+        with open(real, "rb") as f:
+            while True:
+                b = f.read(8 << 20)
+                if not b:
+                    break
+                chunk = tail + b
+                for m in pat.finditer(chunk):
+                    found.add(m.group(0).decode())
+                tail = chunk[-40:]
+    except OSError:
+        return []
+    ids = sorted(found)
+    _MODELS_CACHE[key] = ids
+    try:
+        json.dump({"key": key, "ids": ids}, open(cache, "w"))
+    except Exception:
+        pass
+    return ids
 TOKEN = secrets.token_urlsafe(24)          # required on every state-changing request
 ALLOWED_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 for d in ("exports", "outputs", "runs"):
@@ -1348,6 +1392,8 @@ class H(BaseHTTPRequestHandler):
                 return self._json(F.ssh_config_hosts())
             if path == "/api/modal":
                 return self._json(F.modal_status())
+            if path == "/api/models":
+                return self._json(claude_models())
             if path == "/api/version":
                 return self._json({"version": APP_VERSION})
             if path == "/api/setup_status":
